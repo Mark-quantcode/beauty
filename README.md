@@ -1,11 +1,16 @@
-<div align="center">
+# Nywele & Ngozi
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Find a braider, nail tech or makeup artist near your hostel. Book a slot, pay a small deposit with M-Pesa, and save for your next look.
 
-  <h1>Built with AI Studio</h2>
+## Local Development
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Supabase Setup
 
-</div>
+1. Create a Supabase project.
+2. Run `supabase/schema.sql` in your Supabase SQL Editor.
+3. Install `@supabase/supabase-js` and add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to `.env`.

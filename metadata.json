@@ -1,0 +1,6 @@
+{
+  "name": "Nywele & Ngozi",
+  "description": "Find a braider, nail tech or makeup artist near your hostel. Book a slot, pay a small deposit with M-Pesa, and save for your next look.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
