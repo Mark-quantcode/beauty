@@ -414,7 +414,7 @@ async function submitBooking(){
   const {error} = await sb.rpc('bty_book', {p_slot: S.pick.slot, p_service: S.pick.svc, p_code: m.code, p_phone: ''});
   if (error) { toast(error.message, 1); openDetail(S.open); return; }
   addGlow({cat: sel.category, title: sel.name + ' deposit', amt: sel.deposit});
-  S.open = null; S.det = null; S.tab = 'mine'; await loadMine(); render(); toast('Booked! The studio will confirm your deposit. ✨');
+  S.open = null; S.det = null; S.tab = 'mine'; await loadMine(); render(); toast('Booked! The studio will confirm your deposit. ✨'); try{BrinV.say('thanks',{now:true})}catch(e){}
 }
 
 // ---------- my bookings ----------
@@ -447,7 +447,7 @@ function reviewOpen(id){ rv = {id, rating: 5}; render(); }
 function reviewSheet(){ return `<div class="sheet" onclick="if(event.target===this){rv=null;render()}"><div><div class="top"><b style="font-size:18px">How was it?</b><button class="x" onclick="rv=null;render()" aria-label="Close">✕</button></div>
   <div style="font-size:34px;text-align:center" class="stars">${[1, 2, 3, 4, 5].map(i => `<button style="background:none;border:0;font-size:34px;color:${i <= rv.rating ? '#f59e0b' : 'var(--line)'}" onclick="rv.rating=${i};render()" aria-label="${i} stars">★</button>`).join('')}</div>
   <textarea id="rc" rows="3" maxlength="300" placeholder="Tell other students about it (at least 2 letters)"></textarea><button class="btn" onclick="sendReview()">Post review</button></div></div>`; }
-async function sendReview(){ const c = $('rc').value.trim(); if (c.length < 2) return toast('Write a short comment.', 1); const {error} = await sb.rpc('bty_review', {p_booking: rv.id, p_rating: rv.rating, p_comment: c}); if (error) return toast(error.message, 1); rv = null; await Promise.all([loadMine(), loadPublic()]); render(); toast('Thanks for your review! 💗'); }
+async function sendReview(){ const c = $('rc').value.trim(); if (c.length < 2) return toast('Write a short comment.', 1); const {error} = await sb.rpc('bty_review', {p_booking: rv.id, p_rating: rv.rating, p_comment: c}); if (error) return toast(error.message, 1); rv = null; await Promise.all([loadMine(), loadPublic()]); render(); toast('Thanks for your review! 💗'); try{BrinV.say('thanks',{now:true})}catch(e){} }
 
 // ---------- glow budget (kept on this phone) ----------
 let G = ld('bty_glow', {exp: [], goals: []});
@@ -542,7 +542,7 @@ async function svcDel(id){ if (!confirm('Delete this service?')) return; const {
 async function slotAdd(){ const v = $('tm').value; if (!v) return toast('Pick a date and time.', 1); const d = new Date(v); if (d <= new Date()) return toast('Pick a time in the future.', 1);
   const {error} = await sb.from('bty_slots').insert({provider_id: S.studio.prov.id, starts_at: d.toISOString()}); if (error) return toast(/duplicate|unique/i.test(error.message) ? 'You already added that time.' : error.message, 1); await loadStudio(); render(); toast('Time added ✓'); }
 async function slotDel(id){ await sb.from('bty_slots').delete().eq('id', id); await loadStudio(); render(); }
-async function setSt(id, s){ if (s === 'Cancelled' && !confirm('Cancel this booking? Remember to refund the deposit yourself.')) return; const {error} = await sb.rpc('bty_set_status', {p_booking: id, p_status: s}); if (error) return toast(error.message, 1); await loadStudio(); render(); toast(s === 'Confirmed' ? 'Deposit confirmed ✓' : s === 'Completed' ? 'Marked done ✓' : 'Cancelled.'); }
+async function setSt(id, s){ if (s === 'Cancelled' && !confirm('Cancel this booking? Remember to refund the deposit yourself.')) return; const {error} = await sb.rpc('bty_set_status', {p_booking: id, p_status: s}); if (error) return toast(error.message, 1); await loadStudio(); render(); toast(s === 'Confirmed' ? 'Deposit confirmed ✓' : s === 'Completed' ? 'Marked done ✓' : 'Cancelled.'); if (s === 'Confirmed') { try{BrinV.say('sale',{now:true})}catch(e){} } }
 async function replyTo(id){ const t = (prompt('Your reply') || '').trim(); if (!t) return; const {error} = await sb.rpc('bty_reply', {p_review: id, p_reply: t}); if (error) return toast(error.message, 1); await loadStudio(); render(); }
 
 // ---------- shell ----------
