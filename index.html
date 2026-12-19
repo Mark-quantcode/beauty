@@ -12,11 +12,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
-<title>Brinvoq Beauty</title>
+<title>Glowlane: campus beauty, booked</title>
 <meta name="description" content="Find a braider, nail tech or makeup artist near your campus. Book a slot, pay a small M-Pesa deposit, and save for your next look.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brinvoq">
-<meta property="og:title" content="Nywele &amp; Ngozi on Brinvoq: campus beauty, booked">
+<meta property="og:title" content="Glowlane on Brinvoq: campus beauty, booked">
 <meta property="og:description" content="Find a braider, nail tech or makeup artist near your hostel. Book a slot and pay a small deposit with M-Pesa.">
 <meta property="og:image" content="https://brinvoq.brinvoq.workers.dev/bty-hero.webp">
 <style>
@@ -109,28 +109,55 @@ nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px 8px;
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 [hidden]{display:none!important}
 
-.intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 24px;color:#fff;background:linear-gradient(160deg,#2a1230,#7a1f5a 60%,#e11d5a);overflow:hidden}
-.intro.out{opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
-.intro .orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.5;animation:orb 9s ease-in-out infinite alternate}
-.intro .o1{width:260px;height:260px;left:-80px;top:-60px;background:#ffb627}.intro .o2{width:340px;height:340px;right:-120px;bottom:-100px;background:#e11d5a;animation-delay:-4s}
-@keyframes orb{to{transform:translate(30px,40px) scale(1.12)}}
-.intro .face{position:relative;width:150px;height:150px;border-radius:50%;border:4px solid #fff;object-fit:cover;object-position:50% 30%;box-shadow:0 14px 40px rgba(0,0,0,.35);animation:pop .7s cubic-bezier(.2,1.4,.4,1) both,bob 3.2s ease-in-out .8s infinite}
-@keyframes pop{from{transform:scale(.3);opacity:0}}@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
-.intro h1{position:relative;margin:22px 0 6px;font-size:30px;line-height:1.15;max-width:15ch;animation:rise .6s .35s both}
-.intro .sw{position:relative;width:100%;height:34px;font-size:23px;font-weight:800;color:#ffb627;animation:rise .6s .55s both}
-.intro .sw span{position:absolute;left:0;right:0;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}.intro .sw span.on{opacity:1;transform:none}
-.intro p{position:relative;margin:10px 0 22px;font-size:15px;opacity:.9;max-width:28ch;animation:rise .6s .75s both}
-.intro .go{position:relative;border:0;border-radius:99px;background:#ffb627;color:#1c0b22;font-weight:800;font-size:17px;padding:14px 34px;animation:rise .6s .95s both;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.intro .skip{position:relative;margin-top:14px;background:none;border:0;color:#fff;opacity:.75;font-size:14px;text-decoration:underline;animation:rise .6s 1.1s both}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-@media(prefers-reduced-motion:reduce){.intro *{animation:none!important;transition:none!important}.intro .sw span:first-child{opacity:1;transform:none}}
+
+#splash{position:fixed;inset:0;z-index:200;background:linear-gradient(170deg,#fff5f9 0%,#ffdcec 45%,#efe3ff 100%);transition:opacity .55s ease;overflow:hidden;color:#5b1a45}
+#splash.out{opacity:0;pointer-events:none}
+#splash .bgx{position:absolute;inset:0;overflow:hidden}
+#splash .bl{position:absolute;border-radius:50%;filter:blur(8px);opacity:.55;animation:wDrift 14s ease-in-out infinite alternate}
+#splash .b1{width:70vmax;height:70vmax;left:-28vmax;top:-22vmax;background:radial-gradient(circle,#ffa6cf,transparent 66%)}
+#splash .b2{width:60vmax;height:60vmax;right:-24vmax;top:26%;background:radial-gradient(circle,#ffd37a,transparent 66%);animation-duration:18s;animation-delay:-5s}
+#splash .b3{width:55vmax;height:55vmax;left:-10vmax;bottom:-26vmax;background:radial-gradient(circle,#c9a6ff,transparent 66%);animation-duration:20s;animation-delay:-9s}
+#splash .fl{position:absolute;font-size:26px;opacity:.7;animation:wFloat 6s ease-in-out infinite}
+#splash .wc{position:relative;height:100%;max-width:480px;margin:0 auto}
+#splash .wlogo{position:absolute;top:max(5dvh,24px);left:0;right:0;text-align:center;animation:wDown2 .8s cubic-bezier(.2,.8,.2,1) both;z-index:3}
+#splash .wlogo small{display:block;font-size:15px;font-weight:700;color:#7a4a68;letter-spacing:.02em}#splash .wlogo b{display:block;font-size:clamp(30px,9.5vw,44px);line-height:1;font-weight:800;color:#c2185b}
+#splash .wbrin{position:absolute;left:-6%;bottom:0;height:min(70dvh,680px);width:auto;max-width:92%;object-fit:contain;object-position:left bottom;z-index:2;animation:wUp .9s .15s cubic-bezier(.2,.9,.25,1.1) both;filter:drop-shadow(0 12px 22px rgba(15,60,70,.25))}
+#splash .wtag{position:absolute;right:4%;top:calc(max(5dvh,24px) + 100px);width:38%;z-index:3;text-align:left}
+#splash .wtag b{display:block;font-size:clamp(22px,7vw,31px);line-height:1.12;font-weight:800;color:#5b1a45;opacity:0;animation:wPop .5s both}
+#splash .wtag b:nth-child(1){animation-delay:.7s}#splash .wtag b:nth-child(2){animation-delay:.9s;color:#c2185b}#splash .wtag b:nth-child(3){animation-delay:1.1s;color:#9333ea}
+#splash .wtag small{display:block;margin-top:10px;font-size:14px;line-height:1.35;color:#7a4a68;opacity:0;animation:wPop .5s 1.35s both}
+#splash .wfade{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(transparent,rgba(255,226,240,.55));z-index:3;pointer-events:none}
+#splash .wchips{position:absolute;left:12px;right:12px;bottom:calc(max(2.5dvh,14px) + 74px);display:flex;gap:8px;justify-content:center;z-index:4}
+#splash .wchips span{flex:1;max-width:140px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px;border-radius:16px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(225,29,90,.18);font-size:22px;animation:wPop .5s both}
+#splash .wchips span:nth-child(1){animation-delay:1.5s}#splash .wchips span:nth-child(2){animation-delay:1.65s}#splash .wchips span:nth-child(3){animation-delay:1.8s}
+#splash .wchips em{font-style:normal;font-size:12px;font-weight:700;color:#5b1a45}
+#splash .wgo{position:absolute;left:20px;right:20px;bottom:max(2.5dvh,14px);width:auto;margin:0;padding:17px;border:0;border-radius:18px;font-size:19px;font-weight:800;color:#fff;background:linear-gradient(135deg,#c2185b,#e11d5a);box-shadow:0 10px 24px rgba(225,29,90,.4);z-index:5;animation:wPop .6s 1.9s both,wPulse 2.4s 2.6s ease-in-out infinite}
+#splash .skip{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:6;background:rgba(255,255,255,.8);border:1px solid #f5c2da;color:#c2185b;border-radius:99px;padding:7px 14px;font-size:14px;font-weight:700}
+@keyframes wDown2{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+@keyframes wUp{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+@keyframes wPop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes wFloat{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-16px) rotate(6deg)}}
+@keyframes wDrift{from{transform:translate(0,0)}to{transform:translate(5vmax,4vmax)}}
+@keyframes wPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){#splash *{animation:none!important;opacity:1!important}}
+
+#splash .asm{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(170deg,#fff5f9 0%,#ffdcec 45%,#efe3ff 100%);transition:opacity .5s}
+#splash .asm.out{opacity:0;pointer-events:none}
+#splash .asm svg{width:min(62vw,260px);height:auto;overflow:visible;filter:drop-shadow(0 14px 24px rgba(225,29,90,.35))}
+#splash .asm .pc{transform-box:fill-box;transform-origin:center;opacity:0;animation:pcIn .9s cubic-bezier(.2,.9,.3,1.15) forwards;animation-delay:var(--d)}
+@keyframes pcIn{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.3)}60%{opacity:1}to{opacity:1;transform:none}}
+#splash .asm .sh{fill:#fff;opacity:0;animation:shine .9s 1.9s ease-out}
+@keyframes shine{0%{opacity:0}30%{opacity:.55}100%{opacity:0}}
+#splash .asm .hl{font:800 62px system-ui,sans-serif;fill:#5b1a45;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;opacity:0;animation:wPop .5s 1.7s both}
+#splash .asm h2{margin:18px 0 0;font-size:clamp(34px,10vw,46px);font-weight:800;color:#c2185b;opacity:0;animation:wPop .6s 1.9s both}
+#splash .asm small{margin-top:4px;font-size:15px;font-weight:700;color:#7a4a68;opacity:0;animation:wPop .6s 2.1s both}
+@media (prefers-reduced-motion:reduce){#splash .asm .pc,#splash .asm .hl,#splash .asm h2,#splash .asm small{animation:none!important;opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body>
 <div class="live"></div>
-<div class="hero"><div class="in"><a class="bk" href="https://brinvoq.brinvoq.workers.dev/" aria-label="Back to Brinvoq">‹</a><img src="brin.webp" alt="Brin"><div><h1>Nywele &amp; Ngozi</h1><p>Campus beauty, booked</p></div><div class="u" id="who"></div></div></div>
+<div class="hero"><div class="in"><a class="bk" href="https://brinvoq.brinvoq.workers.dev/" aria-label="Back to Brinvoq">‹</a><img src="brin.webp" alt="Brin"><div><h1>Glowlane</h1><p>Campus beauty, booked</p></div><div class="u" id="who"></div></div></div>
 <main id="app"></main>
-<div class="intro" id="intro" role="dialog" aria-label="Welcome"><i class="orb o1"></i><i class="orb o2"></i><img class="face" src="brin.webp" alt="Brin"><h1>Who’s doing your look this week?</h1><div class="sw" aria-live="polite"><span>Braids</span><span>Nails</span><span>Lashes</span><span>Makeup</span><span>Skincare</span><span>Hair</span></div><p>Real students with real free slots. Book in a minute.</p><button class="go" onclick="introGo()">Show me looks</button><button class="skip" onclick="introGo(1)">Skip</button></div>
 
 <nav id="nav"></nav>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
@@ -315,12 +342,12 @@ function nextCard(){
   const b = S.user && nextBooking(); if (!b) return '';
   const prov = S.provs.find(p => p.id === b.provider_id);
   return `<div class="next"><h3>Your next look</h3><div class="big">${esc(b.service_name)} ${inLabel(b.slot_at)}</div><small>${esc(provName(b.provider_id))} · ${fmtAt(b.slot_at)}</small>
-    <div style="margin-top:10px"><button class="btn s" onclick="addCal('${b.id}')">Add to calendar</button>${prov && prov.pay_kind === 'send' ? `<button class="btn s o" onclick="wa('${waPhone(prov.pay_number)}','Hi, I booked ${esc(b.service_name)} on ${fmtAt(b.slot_at)} on Nywele & Ngozi.')">Message studio</button>` : ''}<button class="btn s o" onclick="go('mine')">Details</button></div></div>`;
+    <div style="margin-top:10px"><button class="btn s" onclick="addCal('${b.id}')">Add to calendar</button>${prov && prov.pay_kind === 'send' ? `<button class="btn s o" onclick="wa('${waPhone(prov.pay_number)}','Hi, I booked ${esc(b.service_name)} on ${fmtAt(b.slot_at)} on Glowlane.')">Message studio</button>` : ''}<button class="btn s o" onclick="go('mine')">Details</button></div></div>`;
 }
 function addCal(id){
   const b = S.mine.find(x => x.id === id); if (!b) return;
   const z = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), st = new Date(b.slot_at), en = new Date(st.getTime() + 90 * 6e4);
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nywele and Ngozi//EN', 'BEGIN:VEVENT', 'UID:' + b.id + '@nywele-ngozi', 'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(st), 'DTEND:' + z(en), 'SUMMARY:' + (b.service_name + ' at ' + provName(b.provider_id)).replace(/[,;\n]/g, ' '), 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Your appointment is tomorrow', 'END:VALARM', 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Your appointment is in 2 hours', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Glowlane//EN', 'BEGIN:VEVENT', 'UID:' + b.id + '@glowlane', 'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(st), 'DTEND:' + z(en), 'SUMMARY:' + (b.service_name + ' at ' + provName(b.provider_id)).replace(/[,;\n]/g, ' '), 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Your appointment is tomorrow', 'END:VALARM', 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Your appointment is in 2 hours', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'})); a.download = 'appointment.ics'; document.body.appendChild(a); a.click(); a.remove(); toast('Calendar file ready. Open it to save the reminder.');
 }
 function exploreView(){
@@ -416,13 +443,13 @@ async function shareCard(){
   x.font = '600 40px ' + F; x.globalAlpha = .9; x.fillText('@' + p.handle + (p.campus ? '  ·  ' + p.campus : ''), 60, 1000); x.globalAlpha = 1;
   const svc = (S.svc[p.id] || []).length ? 'From ' + KES(minPrice(p)) : p.category;
   x.fillStyle = '#ffb627'; x.beginPath(); x.roundRect(60, 1040, x.measureText(svc).width + 120, 84, 42); x.fill(); x.fillStyle = '#2a1230'; x.font = '800 44px ' + F; x.fillText(svc, 100, 1098);
-  x.fillStyle = '#fff'; x.font = '700 46px ' + F; x.fillText('Book your slot on Nywele & Ngozi', 60, 1210); x.font = '500 34px ' + F; x.globalAlpha = .85; x.fillText(new URL('./?p=' + p.handle, location.href).href.replace(/^https?:\/\//, ''), 60, 1262); x.globalAlpha = 1;
+  x.fillStyle = '#fff'; x.font = '700 46px ' + F; x.fillText('Book your slot on Glowlane', 60, 1210); x.font = '500 34px ' + F; x.globalAlpha = .85; x.fillText(new URL('./?p=' + p.handle, location.href).href.replace(/^https?:\/\//, ''), 60, 1262); x.globalAlpha = 1;
   const blob = await new Promise(r => c.toBlob(r, 'image/png')); if (!blob) return toast('Could not make the card. Try again.', 1);
-  const f = new File([blob], p.handle + '-nywele-ngozi.png', {type: 'image/png'}), u = new URL('./?p=' + p.handle, location.href).href;
-  if (navigator.canShare && navigator.canShare({files: [f]})) { try { await navigator.share({files: [f], text: 'Book me on Nywele & Ngozi: ' + u}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const f = new File([blob], p.handle + '-glowlane.png', {type: 'image/png'}), u = new URL('./?p=' + p.handle, location.href).href;
+  if (navigator.canShare && navigator.canShare({files: [f]})) { try { await navigator.share({files: [f], text: 'Book me on Glowlane: ' + u}); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); toast('Card saved. Post it on your WhatsApp status.');
 }
-function shareStudio(h){ const u = new URL('./?p=' + h, location.href).href; const t = 'Book me on Nywele & Ngozi'; if (navigator.share) navigator.share({title: t, url: u}).catch(() => {}); else wa('', t + ' ' + u); }
+function shareStudio(h){ const u = new URL('./?p=' + h, location.href).href; const t = 'Book me on Glowlane'; if (navigator.share) navigator.share({title: t, url: u}).catch(() => {}); else wa('', t + ' ' + u); }
 async function submitBooking(){
   S.msgText = $('mt').value; const m = parseMpesa(S.msgText);
   if (!m) return toast('I could not read that message. Paste the whole M-Pesa SMS, from the code to the balance.', 1);
@@ -448,7 +475,7 @@ function mineView(){
     <small>${info[b.status]} · M-Pesa ${esc(b.mpesa_code)}</small><br>
     ${canX && new Date(b.slot_at) > new Date() ? `<button class="btn s" onclick="addCal('${b.id}')">Add to calendar</button>` : ''}
     ${canX ? `<button class="btn s d" onclick="cancelBooking('${b.id}')">Cancel</button>` : ''}
-    ${prov && prov.pay_kind === 'send' ? `<button class="btn s o" onclick="wa('${waPhone(prov.pay_number)}','Hi, I booked ${esc(b.service_name)} on ${fmtAt(b.slot_at)} on Nywele & Ngozi.')">💬 WhatsApp</button>` : ''}
+    ${prov && prov.pay_kind === 'send' ? `<button class="btn s o" onclick="wa('${waPhone(prov.pay_number)}','Hi, I booked ${esc(b.service_name)} on ${fmtAt(b.slot_at)} on Glowlane.')">💬 WhatsApp</button>` : ''}
     ${b.status === 'Completed' || b.status === 'Cancelled' ? `<button class="btn s" onclick="rebook('${b.id}')">↻ Book again</button>` : ''}
     ${b.status === 'Completed' && !done ? `<button class="btn s" onclick="reviewOpen('${b.id}')">⭐ Leave a review</button>` : ''}</div>`; }).join('');
 }
@@ -554,7 +581,7 @@ async function lookPost(){
   catch (e) { toast(e.message || 'Could not post. Try again.', 1); b.disabled = false; b.textContent = 'Post look'; }
 }
 async function lookDel(id){ if (!confirm('Delete this look?')) return; const {error} = await sb.rpc('bty_look_delete', {p_look: id}); if (error) return toast(error.message, 1); await loadLooks(); render(); }
-function shareLook(id){ const l = S.looks.find(x => x.id === id); if (!l) return; const u = new URL('./?p=' + S.studio.prov.handle, location.href).href; wa('', 'New look: ' + l.style + (l.caption ? ' - ' + l.caption : '') + '\nBook me on Nywele & Ngozi: ' + u); }
+function shareLook(id){ const l = S.looks.find(x => x.id === id); if (!l) return; const u = new URL('./?p=' + S.studio.prov.handle, location.href).href; wa('', 'New look: ' + l.style + (l.caption ? ' - ' + l.caption : '') + '\nBook me on Glowlane: ' + u); }
 async function svcToggle(id, on){ await sb.from('bty_services').update({active: on}).eq('id', id); await Promise.all([loadStudio(), loadPublic()]); render(); }
 async function svcDel(id){ if (!confirm('Delete this service?')) return; const {error} = await sb.from('bty_services').delete().eq('id', id); if (error) return toast('Could not delete. Hide it instead.', 1); await Promise.all([loadStudio(), loadPublic()]); render(); }
 async function slotAdd(){ const v = $('tm').value; if (!v) return toast('Pick a date and time.', 1); const d = new Date(v); if (d <= new Date()) return toast('Pick a time in the future.', 1);
@@ -583,11 +610,35 @@ function render(){
 document.addEventListener('visibilitychange', async () => { if (!document.hidden && S.open && S.bookStep === 1 && !($('mt') || {}).value) { try { useMsg(await navigator.clipboard.readText(), true); } catch (e) { /* needs permission */ } } if (!document.hidden && S.user) { loadMine().then(() => { if (S.tab === 'mine') render(); }); if (S.tab === 'studio' && S.studio && S.studio.prov) loadStudio().then(render); } });
 </script>
 <script>
-(function(){var el=document.getElementById('intro'),seen=0;try{seen=localStorage.getItem('bty_intro')}catch(e){}
-function close(){el.classList.add('out');setTimeout(function(){el.remove()},600)}
-window.introGo=function(skip){try{localStorage.setItem('bty_intro','1')}catch(e){}if(!skip){try{BrinV.say('beauty',{now:true})}catch(e){}}close()};
-if(seen){el.remove();try{BrinV.once('beauty')}catch(e){}return}
-var w=el.querySelectorAll('.sw span'),i=0;w[0].classList.add('on');setInterval(function(){w[i].classList.remove('on');i=(i+1)%w.length;w[i].classList.add('on')},1600);})();
+function btySplash(){
+  try { if (sessionStorage.getItem('bty_splash')) { BrinV.once('beauty'); return; } sessionStorage.setItem('bty_splash', '1'); } catch (e) { /* show anyway */ }
+  const root = document.createElement('div'); root.id = 'splash'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Welcome');
+  const deco = [['💅', 8, 18, 0], ['✨', 82, 14, 1.2], ['🎀', 90, 46, .6], ['💄', 5, 52, 1.8], ['💖', 44, 58, 2.4], ['🌸', 14, 34, 3], ['🪞', 76, 60, 1.5]].map(d => `<span class="fl" style="left:${d[1]}%;top:${d[2]}%;animation-delay:${d[3]}s">${d[0]}</span>`).join('');
+  const welcome = `<div class="bgx"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i>${deco}</div>
+    <button class="skip" aria-label="Skip">Skip</button>
+    <div class="wc"><div class="wlogo"><small>Welcome to</small><b>Glowlane</b></div>
+      <div class="wtag"><b>Glow.</b><b>Book.</b><b>Repeat.</b><small>Campus beauty, booked in a minute.</small></div>
+      <img class="wbrin" src="brin-full.webp" alt="Brin, your guide" width="496" height="842">
+      <div class="wfade"></div>
+      <div class="wchips"><span>💇🏾‍♀️<em>Braids</em></span><span>💅<em>Nails</em></span><span>💄<em>Makeup</em></span></div>
+      <button class="wgo">Show me looks <span>→</span></button></div>`;
+  const P = {A: '20,78', B: '52,36', C: '88,48', D: '100,66', E: '112,48', F: '148,36', G: '180,78', H: '100,176', I: '60,92', J: '100,100', K: '140,92', L: '58,127', M: '142,127'};
+  const T = ['ABI', 'BCI', 'CDI', 'DJI', 'DEK', 'EFK', 'FGK', 'DKJ', 'AIL', 'IJL', 'JKM', 'KGM', 'ALH', 'LJH', 'JMH', 'MGH'], cols = ['#ffd1e3', '#ff9ec7', '#ff6fae', '#e11d5a', '#f9a8d4', '#c9a6ff', '#fbcfe8', '#ff85b8'];
+  const PC = T.map((t, i) => { const ang = (i * 137.5) * Math.PI / 180, dist = 170 + (i % 4) * 40; return `<polygon class="pc" points="${[...t].map(c => P[c]).join(' ')}" fill="${cols[(i * 3 + (i >> 1)) % cols.length]}" stroke="#fff" stroke-opacity=".7" stroke-width="1.5" stroke-linejoin="round" style="--dx:${Math.round(Math.cos(ang) * dist)}px;--dy:${Math.round(Math.sin(ang) * dist)}px;--r:${(i % 2 ? 1 : -1) * (70 + i * 19)}deg;--d:${(i * 0.075).toFixed(2)}s"/>`; }).join('');
+  root.innerHTML = `<div class="asm" aria-hidden="true"><svg viewBox="0 0 200 200">${PC}<polygon class="sh" points="52,36 88,48 60,92 20,78"/><text class="hl" x="100" y="122" text-anchor="middle">G</text></svg><h2>Glowlane</h2><small>Your glow-up lane</small></div><button class="skip" aria-label="Skip">Skip</button>`;
+  document.body.appendChild(root);
+  let closed = false; const close = () => { if (closed) return; closed = true; root.classList.add('out'); setTimeout(() => root.remove(), 600); };
+  root.querySelector('.skip').onclick = close;
+  let shown = false; const showWelcome = () => {
+    if (shown || closed) return; shown = true; const st = root.querySelector('.asm'), sk = root.querySelector('.skip'); sk.remove();
+    root.insertAdjacentHTML('beforeend', welcome); root.querySelector('.skip').onclick = close;
+    root.querySelector('.wgo').onclick = () => { close(); try { BrinV.say('beauty', {now: true}); } catch (e) { /* no voice */ } };
+    root.querySelectorAll('img').forEach(i => i.onerror = () => { i.style.display = 'none'; });
+    st.classList.add('out'); setTimeout(() => st.remove(), 600);
+  };
+  root.querySelector('.asm').onclick = showWelcome; setTimeout(showWelcome, 3300);
+}
+btySplash();
 </script>
 
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script>
