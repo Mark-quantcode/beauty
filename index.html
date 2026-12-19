@@ -302,7 +302,7 @@ function nextCard(){
 function addCal(id){
   const b = S.mine.find(x => x.id === id); if (!b) return;
   const z = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), st = new Date(b.slot_at), en = new Date(st.getTime() + 90 * 6e4);
-  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nywele and Ngozi//EN', 'BEGIN:VEVENT', 'UID:' + b.id + '@nywele-ngozi', 'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(st), 'DTEND:' + z(en), 'SUMMARY:' + (b.service_name + ' at ' + provName(b.provider_id)).replace(/[,;\n]/g, ' '), 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Your appointment is in 2 hours', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nywele and Ngozi//EN', 'BEGIN:VEVENT', 'UID:' + b.id + '@nywele-ngozi', 'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(st), 'DTEND:' + z(en), 'SUMMARY:' + (b.service_name + ' at ' + provName(b.provider_id)).replace(/[,;\n]/g, ' '), 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Your appointment is tomorrow', 'END:VALARM', 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Your appointment is in 2 hours', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'})); a.download = 'appointment.ics'; document.body.appendChild(a); a.click(); a.remove(); toast('Calendar file ready. Open it to save the reminder.');
 }
 function exploreView(){
@@ -378,6 +378,32 @@ function useMsg(t, quiet){
 async function pasteMsg(){
   try { useMsg(await navigator.clipboard.readText()); } catch (e) { toast('Your phone blocked the paste. Press and hold the box below and choose Paste.', 1); const a = $('mt'); if (a) a.focus(); }
 }
+function remindClient(id){
+  const b = S.studio.bookings.find(x => x.id === id); if (!b) return;
+  wa(waPhone(b.mpesa_phone), 'Hi ' + (b.student_name || '') + ', a reminder of your ' + b.service_name + ' appointment with ' + S.studio.prov.name + ' ' + whenLabel(b.slot_at).toLowerCase() + '. Balance at the appointment: ' + KES(b.total - b.deposit) + '. See you!');
+}
+async function shareCard(){
+  const p = S.studio.prov, W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#2a1230'); g.addColorStop(1, '#e11d5a'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  const urls = [safeImg(p.cover_url), ...(S.looks.filter(l => l.provider_id === p.id).map(l => safeImg(l.image_url))), ...(p.gallery || []).map(safeImg)].filter(Boolean).slice(0, 3);
+  const load = u => new Promise(r => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => r(i); i.onerror = () => r(null); i.src = u; });
+  const ims = (await Promise.all(urls.map(load))).filter(Boolean);
+  const cover = (i, dx, dy, dw, dh, rad) => { x.save(); x.beginPath(); x.roundRect(dx, dy, dw, dh, rad); x.clip(); const r = Math.max(dw / i.width, dh / i.height), w = i.width * r, h = i.height * r; x.drawImage(i, dx + (dw - w) / 2, dy + (dh - h) / 2, w, h); x.restore(); };
+  if (ims[0]) { cover(ims[0], 60, 60, ims.length > 1 ? 560 : 960, 760, 36); }
+  if (ims[1]) cover(ims[1], 640, 60, 380, 370, 36);
+  if (ims[2]) cover(ims[2], 640, 450, 380, 370, 36);
+  if (!ims.length) { x.fillStyle = 'rgba(255,255,255,.16)'; x.font = '800 560px Bricolage Grotesque, system-ui, sans-serif'; x.textAlign = 'center'; x.fillText((p.name.trim()[0] || 'N').toUpperCase(), W / 2, 640); x.textAlign = 'left'; }
+  x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; const F = 'Bricolage Grotesque, system-ui, sans-serif';
+  x.font = '800 84px ' + F; x.fillText(p.name.slice(0, 22), 60, 940);
+  x.font = '600 40px ' + F; x.globalAlpha = .9; x.fillText('@' + p.handle + (p.campus ? '  ·  ' + p.campus : ''), 60, 1000); x.globalAlpha = 1;
+  const svc = (S.svc[p.id] || []).length ? 'From ' + KES(minPrice(p)) : p.category;
+  x.fillStyle = '#ffb627'; x.beginPath(); x.roundRect(60, 1040, x.measureText(svc).width + 120, 84, 42); x.fill(); x.fillStyle = '#2a1230'; x.font = '800 44px ' + F; x.fillText(svc, 100, 1098);
+  x.fillStyle = '#fff'; x.font = '700 46px ' + F; x.fillText('Book your slot on Nywele & Ngozi', 60, 1210); x.font = '500 34px ' + F; x.globalAlpha = .85; x.fillText(new URL('./?p=' + p.handle, location.href).href.replace(/^https?:\/\//, ''), 60, 1262); x.globalAlpha = 1;
+  const blob = await new Promise(r => c.toBlob(r, 'image/png')); if (!blob) return toast('Could not make the card. Try again.', 1);
+  const f = new File([blob], p.handle + '-nywele-ngozi.png', {type: 'image/png'}), u = new URL('./?p=' + p.handle, location.href).href;
+  if (navigator.canShare && navigator.canShare({files: [f]})) { try { await navigator.share({files: [f], text: 'Book me on Nywele & Ngozi: ' + u}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); toast('Card saved. Post it on your WhatsApp status.');
+}
 function shareStudio(h){ const u = new URL('./?p=' + h, location.href).href; const t = 'Book me on Nywele & Ngozi'; if (navigator.share) navigator.share({title: t, url: u}).catch(() => {}); else wa('', t + ' ' + u); }
 async function submitBooking(){
   S.msgText = $('mt').value; const m = parseMpesa(S.msgText);
@@ -405,7 +431,15 @@ function mineView(){
     ${canX && new Date(b.slot_at) > new Date() ? `<button class="btn s" onclick="addCal('${b.id}')">Add to calendar</button>` : ''}
     ${canX ? `<button class="btn s d" onclick="cancelBooking('${b.id}')">Cancel</button>` : ''}
     ${prov && prov.pay_kind === 'send' ? `<button class="btn s o" onclick="wa('${waPhone(prov.pay_number)}','Hi, I booked ${esc(b.service_name)} on ${fmtAt(b.slot_at)} on Nywele & Ngozi.')">💬 WhatsApp</button>` : ''}
+    ${b.status === 'Completed' || b.status === 'Cancelled' ? `<button class="btn s" onclick="rebook('${b.id}')">↻ Book again</button>` : ''}
     ${b.status === 'Completed' && !done ? `<button class="btn s" onclick="reviewOpen('${b.id}')">⭐ Leave a review</button>` : ''}</div>`; }).join('');
+}
+async function rebook(id){
+  const b = S.mine.find(x => x.id === id); if (!b) return;
+  if (!S.provs.some(p => p.id === b.provider_id)) return toast('This studio is not taking bookings right now.', 1);
+  await openDetail(b.provider_id);
+  if (b.service_id && (S.svc[b.provider_id] || []).some(x => x.id === b.service_id)) { S.pick.svc = b.service_id; render(); }
+  toast('Pick a new time for ' + b.service_name);
 }
 async function cancelBooking(id){ if (!confirm('Cancel this booking? The deposit is between you and the studio, so ask them about a refund.')) return; const {error} = await sb.rpc('bty_set_status', {p_booking: id, p_status: 'Cancelled'}); if (error) return toast(error.message, 1); await loadMine(); render(); toast('Booking cancelled.'); }
 let rv = null;
@@ -440,13 +474,13 @@ function studioView(){
   if (!S.studio.prov) return studioForm(null);
   const T = S.st.tab, d = S.studio, tabs = [['bookings', '📅 Bookings'], ['services', '💅 Services'], ['times', '⏰ Times'], ['looks', '📸 Looks'], ['reviews', '⭐ Reviews'], ['earn', '💰 Earnings'], ['profile', '⚙️ Profile']];
   const pend = d.bookings.filter(b => b.status === 'Pending').length;
-  return `<div class="card" style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>${esc(d.prov.name)}</b><br><small>@${esc(d.prov.handle)} · ${esc(d.prov.campus)}</small></div><button class="btn s o" onclick="shareStudio('${d.prov.handle}')">📤 Share</button></div>
+  return `<div class="card" style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>${esc(d.prov.name)}</b><br><small>@${esc(d.prov.handle)} · ${esc(d.prov.campus)}</small></div><button class="btn s" onclick="shareCard()">🖼️ Share card</button> <button class="btn s o" onclick="shareStudio('${d.prov.handle}')">📤 Share</button></div>
   <div class="chips">${tabs.map(t => `<button class="chip ${T === t[0] ? 'on' : ''}" onclick="S.st.tab='${t[0]}';render()">${t[1]}${t[0] === 'bookings' && pend ? ' (' + pend + ')' : ''}</button>`).join('')}</div>${studioTab(T, d)}`;
 }
 function studioTab(T, d){
   if (T === 'bookings') return d.bookings.length ? d.bookings.map(b => `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(b.service_name)}</b><span class="st ${b.status}">${b.status}</span></div>
     <small>${esc(b.student_name || 'Student')} · ${fmtAt(b.slot_at)}</small><div class="li"><div class="m">Deposit sent</div><b>${KES(b.deposit)}</b></div><div class="li"><div class="m">Balance to collect</div><b>${KES(b.total - b.deposit)}</b></div><small>M-Pesa code <b>${esc(b.mpesa_code)}</b>. Check your M-Pesa before confirming.</small><br>
-    ${b.status === 'Pending' ? `<button class="btn s g" onclick="setSt('${b.id}','Confirmed')">✅ Deposit received</button>` : ''}${b.status === 'Confirmed' ? `<button class="btn s" onclick="setSt('${b.id}','Completed')">✔ Mark done</button>` : ''}${b.status === 'Pending' || b.status === 'Confirmed' ? `<button class="btn s d" onclick="setSt('${b.id}','Cancelled')">Cancel</button>` : ''}</div>`).join('') : emptyBrin('No bookings yet', 'Add services and open times, then share your studio link on WhatsApp status.');
+    ${b.status === 'Pending' ? `<button class="btn s g" onclick="setSt('${b.id}','Confirmed')">✅ Deposit received</button>` : ''}${b.status === 'Confirmed' && waPhone(b.mpesa_phone).length >= 12 && new Date(b.slot_at) > new Date() ? `<button class="btn s o" onclick="remindClient('${b.id}')">💬 Remind client</button>` : ''}${b.status === 'Confirmed' ? `<button class="btn s" onclick="setSt('${b.id}','Completed')">✔ Mark done</button>` : ''}${b.status === 'Pending' || b.status === 'Confirmed' ? `<button class="btn s d" onclick="setSt('${b.id}','Cancelled')">Cancel</button>` : ''}</div>`).join('') : emptyBrin('No bookings yet', 'Add services and open times, then share your studio link on WhatsApp status.');
   if (T === 'services') return d.services.map(x => `<div class="card"><div style="display:flex;justify-content:space-between"><b>${esc(x.name)}</b><b>${KES(x.price)}</b></div><small>${esc(x.duration)} · deposit ${KES(x.deposit)}${x.active ? '' : ' · hidden'}</small><br><button class="btn s o" onclick="svcToggle('${x.id}',${!x.active})">${x.active ? 'Hide' : 'Show'}</button><button class="btn s d" onclick="svcDel('${x.id}')">Delete</button></div>`).join('') +
     `<div class="card"><h3>Add a service</h3><input id="sn" maxlength="50" placeholder="Service name (e.g. Knotless braids)"><div class="row"><input id="sp" type="number" inputmode="numeric" placeholder="Price KSh"><input id="sd" type="number" inputmode="numeric" placeholder="Deposit KSh"></div><input id="su" maxlength="20" placeholder="How long? (e.g. 3 hrs)"><input id="sx" maxlength="200" placeholder="Short description (optional)"><button class="btn" onclick="svcAdd()">Add service</button><small>The deposit holds the slot. Customers pay it by M-Pesa to your ${d.prov.pay_kind === 'till' ? 'till' : 'number'}.</small></div>`;
   if (T === 'times') return `<div class="card"><h3>Open a time</h3><input id="tm" type="datetime-local"><button class="btn" onclick="slotAdd()">Add time</button><small>Add each time you can take a client. Booked times disappear from the list customers see.</small></div>` +
