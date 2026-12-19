@@ -1,12 +1,13 @@
 {
+ "id": "/nywele-ngozi-v2",
  "name": "Nywele & Ngozi",
  "short_name": "Nywele",
  "description": "Campus beauty, booked",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#ffffff",
- "theme_color": "#be185d",
+ "background_color": "#fbf6f9",
+ "theme_color": "#2a1230",
  "icons": [
   {
    "src": "icon-192.png",
@@ -19,6 +20,12 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }
