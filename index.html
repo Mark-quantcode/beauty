@@ -2,13 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://inugsmnlodvfsbkpxuyb.supabase.co; connect-src 'self' https://inugsmnlodvfsbkpxuyb.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://inugsmnlodvfsbkpxuyb.supabase.co; connect-src 'self' https://inugsmnlodvfsbkpxuyb.supabase.co; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#be185d">
+<meta name="theme-color" content="#2a1230">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
 <title>Brinvoq Beauty</title>
 <meta name="description" content="Find a braider, nail tech or makeup artist near your campus. Book a slot, pay a small M-Pesa deposit, and save for your next look.">
 <meta property="og:type" content="website">
@@ -17,68 +20,93 @@
 <meta property="og:description" content="Find a braider, nail tech or makeup artist near your hostel. Book a slot and pay a small deposit with M-Pesa.">
 <meta property="og:image" content="https://brinvoq.brinvoq.workers.dev/bty-hero.webp">
 <style>
-:root{--bg:#fdf4f8;--card:#fff;--ink:#2a1722;--mut:#7a6572;--pri:#be185d;--pri2:#9d174d;--acc:#0f766e;--bad:#c2410c;--ok:#15803d;--line:#f0dce6}
-@media(prefers-color-scheme:dark){:root{--bg:#1a1017;--card:#26181f;--ink:#fbeaf2;--mut:#b99aab;--pri:#f472b6;--pri2:#ec4899;--acc:#2dd4bf;--bad:#fb923c;--ok:#4ade80;--line:#3a2430}}
+:root{--bg:#fbf6f9;--card:#fff;--ink:#2a1230;--mut:#6f5d76;--pri:#e11d5a;--pri2:#be123c;--gold:#ffb627;--acc:#0e8a6a;--bad:#c2410c;--ok:#0e8a6a;--line:rgba(42,18,48,.13);--wash:#efe4f6;--onpri:#fff;--head:#2a1230;--font:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#170b1b;--card:#241230;--ink:#f8ecfb;--mut:#b9a3c2;--pri:#ff5c8a;--pri2:#ff7aa0;--gold:#ffc24a;--acc:#34d3a5;--bad:#fb923c;--ok:#34d3a5;--line:rgba(248,236,251,.16);--wash:#33193f;--onpri:#2a0a1b;--head:#0f0612}}
 *{box-sizing:border-box}
-body{margin:0;font:16px system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:84px}
-.live{position:fixed;inset:0;z-index:-1;background:linear-gradient(165deg,#ffeef6,#fdf4f8 50%,#e9fbf7)}
-@media(prefers-color-scheme:dark){.live{background:linear-gradient(165deg,#241320,#1a1017 50%,#0f1f20)}}
-.hero{background:linear-gradient(135deg,var(--pri),#7c2d6b);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:10}
-@media(prefers-color-scheme:dark){.hero{color:#2a0a1b}}
+body{margin:0;font:16px/1.45 var(--font);background:var(--bg);color:var(--ink);padding-bottom:88px;-webkit-font-smoothing:antialiased}
+.live{display:none}
+h1,h2,h3,.big,.brand{font-family:var(--font);letter-spacing:-.02em}
+.hero{background:var(--head);color:#fbf6f9;padding:10px 14px;position:sticky;top:0;z-index:10}
 .hero .in{max-width:680px;margin:auto;display:flex;align-items:center;gap:10px}
-.hero a.bk{color:inherit;text-decoration:none;font-size:26px;line-height:1;padding:4px}
-.hero img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none}
-.hero h1{margin:0;font-size:19px;line-height:1.1}.hero p{margin:1px 0 0;font-size:12px;opacity:.9}
-.hero .u{margin-left:auto;font-size:13px;text-align:right}
-main{max-width:680px;margin:auto;padding:12px}
-.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-h2{font-size:19px;margin:6px 0 10px}h3{font-size:16px;margin:0 0 6px}
-input,select,textarea{width:100%;padding:12px;font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);margin-bottom:10px}
+.hero a.bk{color:inherit;text-decoration:none;font-size:26px;line-height:1;padding:4px 6px 4px 0}
+.hero img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none}
+.hero h1{margin:0;font-size:20px;font-weight:800;line-height:1.05}.hero p{margin:2px 0 0;font-size:12px;opacity:.8}
+.hero .u{margin-left:auto;font-size:14px;text-align:right}
+main{max-width:680px;margin:auto;padding:14px 14px 4px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+h2{font-size:26px;font-weight:800;line-height:1.1;margin:4px 0 8px}h3{font-size:17px;font-weight:700;margin:0 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;font:inherit;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);margin-bottom:10px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 55%,transparent);outline-offset:2px}
 textarea{resize:vertical}label{display:block;font-size:13px;color:var(--mut);margin:0 0 4px}
 button{font:inherit;cursor:pointer}
-.btn{display:block;width:100%;padding:13px;border:0;border-radius:14px;background:var(--pri);color:#fff;font-weight:700;font-size:16px;margin:8px 0;text-align:center;text-decoration:none}
-@media(prefers-color-scheme:dark){.btn{color:#2a0a1b}}
-.btn.o{background:transparent;color:var(--pri);border:2px solid var(--pri)}.btn.g{background:var(--acc)}.btn.d{background:transparent;color:var(--bad);border:2px solid var(--bad)}
-.btn.s{display:inline-block;width:auto;padding:8px 14px;font-size:14px;margin:4px 6px 4px 0}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:14px;background:var(--pri);color:var(--onpri);font-weight:700;font-size:16px;margin:8px 0;text-align:center;text-decoration:none}
+.btn.o{background:transparent;color:var(--pri);border:2px solid var(--pri)}.btn.g{background:var(--acc);color:#fff}.btn.d{background:transparent;color:var(--bad);border:2px solid var(--bad)}
+.btn.s{display:inline-block;width:auto;padding:9px 15px;font-size:14px;margin:4px 6px 4px 0}
 .btn[disabled]{opacity:.5}
 .row{display:flex;gap:8px}.row>*{flex:1}
 .mut{color:var(--mut)}small{color:var(--mut)}
-.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:14px}
-.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-@media(prefers-color-scheme:dark){.chip.on{color:#2a0a1b}}
-.prov{padding:0;overflow:hidden;cursor:pointer;display:block;width:100%;text-align:left;color:inherit}
-.prov .cv{height:150px;background:#f6d6e4 center/cover no-repeat;position:relative}
-.prov .cv span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;padding:4px 10px;font-size:12px}
-.prov .bd{padding:12px 14px}.prov b{font-size:17px}
-.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri);margin:2px 4px 2px 0;font-weight:600}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin:0 -14px 6px;padding-left:14px;padding-right:14px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;font-size:14px;font-weight:600}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--wash);color:var(--ink);margin:2px 4px 2px 0;font-weight:600}
 .st{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;font-weight:700}
-.st.Pending{background:#fef3c7;color:#92400e}.st.Confirmed{background:#dcfce7;color:#166534}.st.Completed{background:#e0e7ff;color:#3730a3}.st.Cancelled{background:#f3f4f6;color:#6b7280}
-.sheet{position:fixed;inset:0;z-index:40;background:rgba(20,5,15,.55);display:flex;align-items:flex-end;justify-content:center}
-.sheet>div{background:var(--bg);width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:14px 14px 28px}
+.st.Pending{background:#fef3c7;color:#92400e}.st.Confirmed{background:#d1fae5;color:#065f46}.st.Completed{background:#e0e7ff;color:#3730a3}.st.Cancelled{background:#f3f4f6;color:#6b7280}
+/* signature: the salon price tag */
+.ptag{display:inline-block;background:var(--gold);color:#2a1230;font-weight:800;font-size:13px;line-height:1;padding:7px 10px 7px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);letter-spacing:-.01em}
+/* header block on Explore */
+.top1{display:flex;gap:10px;align-items:flex-end;justify-content:space-between;margin-bottom:10px}
+.top1 h2{margin:0;font-size:30px;max-width:15ch}
+.pill{width:auto;flex:none;margin:0;padding:8px 12px;font-size:14px;font-weight:700;border-radius:99px;background:var(--wash);border-color:transparent;max-width:46%}
+.lead{margin:0 0 12px;color:var(--mut)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 8px}.sec h3{font-size:20px;font-weight:800;margin:0}.sec small{font-size:13px}
+/* free today rail */
+.rail{display:flex;gap:10px;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;scroll-snap-type:x proximity;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.free{flex:none;width:158px;height:200px;border:0;border-radius:20px;color:#fff;text-align:left;padding:10px;position:relative;overflow:hidden;background:#3a1a45 center/cover no-repeat;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between}
+.free:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,6,26,0) 35%,rgba(20,6,26,.88))}
+.free>*{position:relative}.free b{font-size:15px;line-height:1.15;display:block}.free small{color:rgba(255,255,255,.88);font-size:12px}
+.free .when{align-self:flex-start;background:#fff;color:#2a1230;font-weight:800;font-size:11.5px;border-radius:99px;padding:5px 9px;white-space:nowrap}
+/* looks */
+.looks{columns:2;column-gap:8px}.looks button{display:block;width:100%;border:0;padding:0;margin:0 0 8px;border-radius:16px;overflow:hidden;break-inside:avoid;background:var(--wash);position:relative}
+.looks img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}.looks button:nth-child(3n+2) img{aspect-ratio:1/1}
+.looks .hrt{position:absolute;right:8px;top:8px;left:auto;bottom:auto;width:36px;height:36px;border:0;border-radius:50%;background:rgba(20,6,26,.62);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;padding:0;margin:0}.looks .hrt.on{background:var(--pri)}.looks .hrt b{font-size:11px;margin-left:2px}
+.looks .lk{position:relative;break-inside:avoid;margin:0 0 8px}.looks .lk button.ph{margin:0}.looks span{position:absolute;left:8px;bottom:8px;background:rgba(20,6,26,.7);color:#fff;border-radius:99px;padding:3px 9px;font-size:12px;font-weight:600}
+/* studio cards */
+.prov{padding:0;overflow:hidden;position:relative;border-radius:22px}
+.prov .pv{display:block;width:100%;text-align:left;color:inherit;background:none;border:0;padding:0}
+.prov .cv{height:176px;background:var(--wash) center/cover no-repeat;position:relative}
+.prov .cv .ptag{position:absolute;left:10px;bottom:10px}
+.prov .cv .live2{position:absolute;right:10px;bottom:10px;background:#fff;color:#065f46;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800}
+.prov .bd{padding:12px 14px 14px}.prov b{font-size:18px;font-weight:800}
+.heart{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#2a1230;font-size:20px;line-height:1;z-index:2}
+.heart.on{color:var(--pri)}
+/* next appointment */
+.next{background:var(--head);color:#fbf6f9;border:1.5px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.next h3{font-size:13px;font-weight:600;opacity:.8;margin:0}.next .big{font-size:34px;font-weight:800;line-height:1.05;margin:2px 0 2px}.next small{color:rgba(251,246,249,.82)}
+.next .btn.s{background:var(--gold);color:#2a1230}.next .btn.s.o{background:transparent;color:#fbf6f9;border:1.5px solid rgba(251,246,249,.5)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(20,5,25,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:16px 14px 28px}
 .sheet .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.x{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:50%;width:36px;height:36px;font-size:16px}
-.gal{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 10px;padding:0 14px}.gal img{height:190px;border-radius:14px;flex:none;object-fit:cover}
-.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px;margin:8px 0}
-.opt.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 10%,var(--card))}
+.x{background:var(--card);border:1.5px solid var(--line);color:var(--ink);border-radius:50%;width:38px;height:38px;font-size:16px}
+.gal{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 10px;padding:0 14px}.gal img{height:210px;border-radius:18px;flex:none;object-fit:cover}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px;margin:8px 0}
+.opt.on{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 9%,var(--card))}
 .opt b{display:flex;justify-content:space-between;gap:8px}
 .slots{display:flex;flex-wrap:wrap;gap:8px}
-.slot{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:14px}
-.slot.on{border-color:var(--pri);background:var(--pri);color:#fff}
-@media(prefers-color-scheme:dark){.slot.on{color:#2a0a1b}}
+.slot{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 12px;font-size:14px;font-weight:600}
+.slot.on{border-color:var(--pri);background:var(--pri);color:var(--onpri)}
 .stars{color:#f59e0b;letter-spacing:1px}
-.bubble{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.bubble img{width:62px;height:62px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--pri)}
-.bubble small{display:block;line-height:1.35}.bubble .btn{margin:8px 0 0;width:auto;display:inline-block;padding:9px 14px;font-size:14px}
+.bubble{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.bubble img{width:62px;height:62px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold)}
+.bubble small{display:block;line-height:1.35}.bubble .btn{margin:8px 0 0;width:auto;display:inline-block;padding:10px 15px;font-size:14px}
 .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}.li .m{flex:1;min-width:0}.li .m small{display:block}
-.big{font-size:28px;font-weight:800}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}.stats div{background:var(--bg);border-radius:12px;padding:10px 4px}.stats small{display:block}
-.bar{height:10px;border-radius:9px;background:var(--bg);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:9px}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
-nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px 8px;font-size:12px}nav button span{display:block;font-size:22px}nav button.on{color:var(--pri);font-weight:700}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2a1722;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;z-index:90;max-width:90%;text-align:center}
-.toast.e{background:#b91c1c}
-.foot{text-align:center;font-size:13px;color:var(--mut);padding:8px}.foot a{color:var(--pri);margin:0 6px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.big{font-size:28px;font-weight:800}.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}.stats div{background:var(--wash);border-radius:14px;padding:10px 4px}.stats small{display:block}
+.bar{height:10px;border-radius:9px;background:var(--wash);overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:9px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:20}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px 8px;font-size:12px;font-weight:600}nav button span{display:block;font-size:22px}nav button.on{color:var(--pri);font-weight:800}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:90;max-width:90%;text-align:center}
+.toast.e{background:#b91c1c;color:#fff}
+.foot{text-align:center;font-size:13px;color:var(--mut);padding:8px}.foot a{color:var(--pri);margin:0 6px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -118,14 +146,29 @@ const waPhone = p => { let d = String(p || '').replace(/\D/g, ''); if (d.startsW
 const stars = r => '★'.repeat(Math.round(r)) + '☆'.repeat(5 - Math.round(r));
 
 // ---------- state ----------
-const S = {user: null, tab: 'explore', provs: [], svc: {}, stats: {}, cat: 'All', campus: 'All', q: '', open: null, det: null, pick: {svc: null, slot: null}, bookStep: 0, mine: [], myRev: [], studio: null, st: {tab: 'bookings'}, loading: true, auth: false, msgText: ''};
+const S = {user: null, tab: 'explore', provs: [], svc: {}, stats: {}, cat: 'All', campus: 'All', q: '', open: null, det: null, pick: {svc: null, slot: null}, bookStep: 0, mine: [], myRev: [], studio: null, st: {tab: 'bookings'}, loading: true, auth: false, msgText: '', looks: [], lc: {}, trend: [], saved: [], ls: ''};
+S.campus = ld('bty_campus', 'All'); S.fav = ld('bty_fav', []); S.free = []; S.favOnly = false;
 const emptyBrin = (t, m, btn) => `<div class="bubble"><img src="brin.webp" alt="Brin"><div><b>${t}</b><small>${m}</small>${btn || ''}</div></div>`;
 
 // ---------- data ----------
 async function loadPublic(){
   const [p, s, st] = await Promise.all([sb.from('bty_providers').select('*').eq('active', true).order('created_at', {ascending: false}).limit(100), sb.from('bty_services').select('*').eq('active', true).limit(1000), sb.from('bty_stats').select('*')]);
   S.provs = p.data || []; S.svc = {}; (s.data || []).forEach(x => (S.svc[x.provider_id] = S.svc[x.provider_id] || []).push(x));
-  S.stats = {}; (st.data || []).forEach(x => S.stats[x.provider_id] = x); S.loading = false;
+  S.stats = {}; (st.data || []).forEach(x => S.stats[x.provider_id] = x); await Promise.all([loadFree(), loadLooks()]); S.loading = false;
+}
+async function loadLooks(){
+  try {
+    const [l, c, t, m] = await Promise.all([sb.from('bty_looks').select('*').order('created_at', {ascending: false}).limit(60), sb.from('bty_look_counts').select('*'), sb.from('bty_trending').select('*'), S.user ? sb.from('bty_look_saves').select('look_id') : Promise.resolve({data: []})]);
+    if (l.error) throw l.error;
+    S.looks = l.data || []; S.lc = {}; (c.data || []).forEach(x => S.lc[x.look_id] = x.saves); S.trend = t.data || []; S.saved = (m.data || []).map(x => x.look_id);
+  } catch (e) { S.looks = []; S.trend = []; }
+}
+async function loadFree(){
+  try {
+    const now = new Date(), end = new Date(now.getTime() + 48 * 36e5);
+    const {data} = await sb.from('bty_slots').select('id,provider_id,starts_at').eq('booked', false).gt('starts_at', now.toISOString()).lt('starts_at', end.toISOString()).order('starts_at').limit(80);
+    S.free = data || [];
+  } catch (e) { S.free = []; }
 }
 async function loadMine(){
   if (!S.user) { S.mine = []; S.myRev = []; return; }
@@ -139,10 +182,10 @@ async function loadStudio(){
   const [sv_, sl, bk, rv] = await Promise.all([sb.from('bty_services').select('*').eq('provider_id', p.id).order('price'), sb.from('bty_slots').select('*').eq('provider_id', p.id).gte('starts_at', new Date(Date.now() - 864e5).toISOString()).order('starts_at').limit(200), sb.from('bty_bookings').select('*').eq('provider_id', p.id).order('slot_at', {ascending: false}).limit(200), sb.from('bty_reviews').select('*').eq('provider_id', p.id).order('created_at', {ascending: false}).limit(50)]);
   S.studio = {prov: p, services: sv_.data || [], slots: sl.data || [], bookings: bk.data || [], reviews: rv.data || []};
 }
-async function openDetail(id){
+async function openDetail(id, slotId){
   S.open = id; S.pick = {svc: null, slot: null}; S.bookStep = 0; S.msgText = ''; S.det = {slots: [], reviews: []}; render();
   const [sl, rv] = await Promise.all([sb.from('bty_slots').select('*').eq('provider_id', id).eq('booked', false).gt('starts_at', new Date().toISOString()).order('starts_at').limit(60), sb.from('bty_reviews').select('*').eq('provider_id', id).order('created_at', {ascending: false}).limit(20)]);
-  if (S.open !== id) return; S.det = {slots: sl.data || [], reviews: rv.data || []}; render();
+  if (S.open !== id) return; S.det = {slots: sl.data || [], reviews: rv.data || []}; if (slotId && S.det.slots.some(x => x.id === slotId)) S.pick.slot = slotId; render();
 }
 const closeDetail = () => { S.open = null; S.det = null; render(); };
 
@@ -170,22 +213,116 @@ function authSheet(){
 
 // ---------- explore ----------
 function minPrice(p){ const a = S.svc[p.id] || []; return a.length ? Math.min(...a.map(x => x.price)) : 0; }
-function exploreView(){
-  const campuses = ['All', ...new Set(S.provs.map(p => p.campus))];
+// ---------- inspiration: browse styles on the internet, save the ones you love ----------
+const STYLES = {Braids: ['Knotless braids', 'Box braids', 'Cornrows', 'Fulani braids', 'Passion twists', 'Bob braids'], Nails: ['Short gel nails', 'French tips', 'Acrylic nails', 'Nail art', 'Press-on nails'], Makeup: ['Soft glam', 'Natural makeup', 'Graduation makeup', 'Bridal makeup'], Skincare: ['Skincare routine', 'Acne facial', 'Glowing skin'], Hair: ['Silk press', 'Wig install', 'Natural hair styles', 'Crochet styles'], Lashes: ['Wispy lashes', 'Classic lashes', 'Lash lift']};
+let BOARD = ld('bty_board', []); S.insp = null;
+const inspoList = () => S.cat !== 'All' && STYLES[S.cat] ? STYLES[S.cat] : ['Knotless braids', 'Soft glam', 'French tips', 'Silk press', 'Wispy lashes', 'Cornrows'];
+const catOfStyle = st => (Object.entries(STYLES).find(([c, a]) => a.includes(st)) || [''])[0];
+const inspoQ = st => encodeURIComponent(st + ' kenya');
+const inspoLinks = st => [['Pinterest', 'https://www.pinterest.com/search/pins/?q=' + inspoQ(st)], ['Instagram', 'https://www.instagram.com/explore/tags/' + encodeURIComponent(st.toLowerCase().replace(/[^a-z0-9]/g, '')) + '/'], ['TikTok', 'https://www.tiktok.com/search?q=' + inspoQ(st)], ['Google Images', 'https://www.google.com/search?tbm=isch&q=' + inspoQ(st)]];
+const inspoOpen = st => { S.insp = st; render(); };
+const inspoClose = () => { S.insp = null; render(); };
+function inspoSave(){
+  const url = ($('iu').value || '').trim(), note = ($('in').value || '').trim().slice(0, 80);
+  if (url && !/^https?:\/\/\S+$/i.test(url)) return toast('Paste a full link that starts with https://', 1);
+  if (!url && !note) return toast('Paste a link or write a note about the look.', 1);
+  BOARD.unshift({id: uid(), style: S.insp, url, note}); BOARD = BOARD.slice(0, 30); sv('bty_board', BOARD); toast('Saved to your looks ✓'); render();
+}
+const inspoDel = id => { BOARD = BOARD.filter(x => x.id !== id); sv('bty_board', BOARD); render(); };
+const inspoShare = id => { const b = BOARD.find(x => x.id === id); if (b) wa('', 'Hi, I would like this look: ' + b.style + (b.note ? ' (' + b.note + ')' : '') + (b.url ? '\n' + b.url : '') + '\nAre you free to do it?'); };
+function inspoSheet(){
+  const st = S.insp, cat = catOfStyle(st);
+  return `<div class="sheet" onclick="if(event.target===this)inspoClose()"><div><div class="top"><b style="font-size:20px">${esc(st)}</b><button class="x" onclick="inspoClose()" aria-label="Close">✕</button></div>
+    <p class="lead" style="margin-top:0">Browse real looks online, then come back and save the one you love.</p>
+    ${inspoLinks(st).map(l => `<a class="btn o" href="${l[1]}" target="_blank" rel="noopener noreferrer">Search ${l[0]}</a>`).join('')}
+    <h3 style="margin-top:14px">Found one?</h3>
+    <input id="iu" inputmode="url" placeholder="Paste the link (optional)" aria-label="Link to the look"><input id="in" maxlength="80" placeholder="Note, e.g. medium length, brown tips" aria-label="Note">
+    <button class="btn" onclick="inspoSave()">Save to my looks</button>
+    ${cat ? `<button class="btn o" onclick="S.cat='${cat}';S.insp=null;render();window.scrollTo(0,0)">Find a ${esc(cat.toLowerCase())} stylist</button>` : ''}</div></div>`;
+}
+function inspoBlock(){
+  const mine = BOARD.length ? `<div class="sec"><h3>Your saved looks</h3><small>${BOARD.length}</small></div>${BOARD.slice(0, 5).map(b => `<div class="card" style="padding:12px"><b>${esc(b.style)}</b>${b.note ? `<br><small>${esc(b.note)}</small>` : ''}${b.url ? `<br><a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--pri);font-weight:600;font-size:14px">Open the link</a>` : ''}<div style="margin-top:6px"><button class="btn s" onclick="inspoShare('${b.id}')">Send to a stylist</button><button class="btn s o" onclick="inspoDel('${b.id}')">Remove</button></div></div>`).join('')}` : '';
+  return `<div class="sec"><h3>Need an idea first?</h3><small>Browse online</small></div><div class="chips">${inspoList().map(x => `<button class="chip" onclick="inspoOpen('${x}')">${x}</button>`).join('')}</div>${mine}`;
+}
+const favOn = id => S.fav.includes(id);
+function toggleFav(id){ S.fav = favOn(id) ? S.fav.filter(x => x !== id) : [...S.fav, id]; sv('bty_fav', S.fav); if (S.favOnly && !S.fav.length) S.favOnly = false; render(); }
+function setCampus(v){ S.campus = v; sv('bty_campus', v); render(); }
+function filt(){
   const q = S.q.trim().toLowerCase();
-  const list = S.provs.filter(p => (S.cat === 'All' || p.category === S.cat || (S.svc[p.id] || []).some(x => x.category === S.cat)) && (S.campus === 'All' || p.campus === S.campus) && (!q || (p.name + ' ' + p.handle + ' ' + p.campus + ' ' + p.hostel).toLowerCase().includes(q)));
-  return `<div class="bubble"><img src="${BIMG.hero}" alt="" style="border-radius:14px;width:88px;height:62px"><div><b>Find a stylist near your hostel</b><small>Book a slot, pay a small M-Pesa deposit, look amazing.</small></div></div>
-  <input placeholder="Search a studio, campus or hostel" value="${esc(S.q)}" oninput="S.q=this.value;renderList()" id="sq">
-  <div class="chips"><button class="chip ${S.cat === 'All' ? 'on' : ''}" onclick="S.cat='All';render()">All</button>${CATS.map(c => `<button class="chip ${S.cat === c[0] ? 'on' : ''}" onclick="S.cat='${c[0]}';render()">${c[1]} ${c[0]}</button>`).join('')}</div>
-  ${campuses.length > 2 ? `<select onchange="S.campus=this.value;render()">${campuses.map(c => `<option ${S.campus === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}
-  <div id="plist">${listHtml(list)}</div>`;
+  return S.provs.filter(p => (S.cat === 'All' || p.category === S.cat || (S.svc[p.id] || []).some(x => x.category === S.cat)) && (S.campus === 'All' || p.campus === S.campus) && (!S.favOnly || favOn(p.id)) && (!q || (p.name + ' ' + p.handle + ' ' + p.campus + ' ' + p.hostel).toLowerCase().includes(q)));
+}
+const sameDay = (a, b) => new Date(a).toDateString() === new Date(b).toDateString();
+const whenLabel = iso => { const d = new Date(iso), n = new Date(), t = timeOf(iso); if (sameDay(d, n)) return 'Today ' + t; if (sameDay(d, new Date(n.getTime() + 864e5))) return 'Tomorrow ' + t; return d.toLocaleDateString('en-GB', {weekday: 'short'}) + ' ' + t; };
+function freeTag(p){
+  const x = S.free.find(f => f.provider_id === p.id); if (!x) return '';
+  return `<span class="live2">${sameDay(x.starts_at, new Date()) ? 'Free today' : 'Free ' + (sameDay(x.starts_at, new Date(Date.now() + 864e5)) ? 'tomorrow' : 'soon')}</span>`;
+}
+function freeRail(){
+  const seen = {}, rows = [];
+  S.free.forEach(x => { const p = S.provs.find(y => y.id === x.provider_id); if (!p || seen[p.id] || (S.campus !== 'All' && p.campus !== S.campus) || (S.cat !== 'All' && p.category !== S.cat)) return; seen[p.id] = 1; rows.push([p, x]); });
+  if (!rows.length) return '';
+  return `<div class="sec"><h3>Free in the next 2 days</h3></div><div class="rail">${rows.slice(0, 10).map(([p, x]) => { const mp = minPrice(p); return `<button class="free" style="background-image:url('${esc(cover(p))}')" onclick="openDetail('${p.id}','${x.id}')" aria-label="Book ${esc(p.name)}, ${whenLabel(x.starts_at)}"><span class="when">${whenLabel(x.starts_at)}</span><span><b>${esc(p.name)}</b><small>${esc(p.campus)}</small>${mp ? `<br><span class="ptag" style="margin-top:6px">${KES(mp)}</span>` : ''}</span></button>`; }).join('')}</div>`;
+}
+const lookOn = id => S.saved.includes(id);
+async function toggleLook(id){
+  if (!S.user) return needAuth();
+  const on = !lookOn(id), {error} = await sb.rpc('bty_look_save', {p_look: id, p_on: on});
+  if (error) return toast(error.message, 1);
+  S.saved = on ? [...S.saved, id] : S.saved.filter(x => x !== id); S.lc[id] = Math.max(0, (S.lc[id] || 0) + (on ? 1 : -1)); render(); if (on) toast('Saved ♥');
+  loadLooks().then(render);
+}
+function feedLooks(){
+  return S.looks.filter(l => { const p = S.provs.find(x => x.id === l.provider_id); return p && (S.campus === 'All' || p.campus === S.campus) && (S.cat === 'All' || p.category === S.cat) && (!S.ls || l.style.toLowerCase() === S.ls.toLowerCase()); });
+}
+function latestLooks(){
+  if (!S.looks.length) return '';
+  const list = feedLooks().slice(0, 24), tr = S.trend.length ? `<div class="chips" aria-label="Trending styles">${S.trend.slice(0, 6).map(t => `<button class="chip ${S.ls.toLowerCase() === t.style.toLowerCase() ? 'on' : ''}" onclick="S.ls=S.ls.toLowerCase()==='${esc(t.style).replace(/'/g, "\\'")}'.toLowerCase()?'':'${esc(t.style).replace(/'/g, "\\'")}';render()">🔥 ${esc(t.style)}</button>`).join('')}</div>` : '';
+  return `<div class="sec"><h3>Latest looks</h3><small>${S.trend.length ? 'Trending now' : 'Fresh from campus'}</small></div>${tr}` + (list.length ? `<div class="looks">${list.map(l => { const p = S.provs.find(x => x.id === l.provider_id), n = S.lc[l.id] || 0; return `<div class="lk"><button class="ph" onclick="openDetail('${p.id}')" aria-label="${esc(l.style)} by ${esc(p.name)}. Tap to book"><img src="${esc(safeImg(l.image_url))}" alt="${esc(l.style)} by ${esc(p.name)}" loading="lazy"><span>${esc(l.style)} · ${esc(p.name)}</span></button><button class="hrt ${lookOn(l.id) ? 'on' : ''}" onclick="toggleLook('${l.id}')" aria-label="${lookOn(l.id) ? 'Remove from saved' : 'Save this look'}">${lookOn(l.id) ? '♥' : '♡'}${n ? `<b>${n}</b>` : ''}</button></div>`; }).join('')}</div>` : `<p class="mut">No looks like that yet. <a href="#" onclick="S.ls='';S.cat='All';render();return false">Show all</a></p>`);
+}
+function looksGrid(){
+  if (S.looks.length) return latestLooks();
+  const pools = filt().map(p => [p, [safeImg(p.cover_url), ...(p.gallery || []).map(safeImg)].filter(Boolean)]).filter(x => x[1].length), out = [];
+  for (let i = 0; out.length < 12 && pools.some(x => x[1][i]); i++) pools.forEach(([p, im]) => { if (im[i] && out.length < 12) out.push([p, im[i]]); });
+  if (out.length < 4) return '';
+  return `<div class="sec"><h3>Looks from campus</h3><small>Tap to book it</small></div><div class="looks">${out.map(([p, im]) => `<button onclick="openDetail('${p.id}')" aria-label="${esc(p.category)} by ${esc(p.name)}"><img src="${esc(im)}" alt="${esc(p.category)} by ${esc(p.name)}" loading="lazy"><span>${esc(p.name)}</span></button>`).join('')}</div>`;
+}
+function nextBooking(){ const n = Date.now(); return S.mine.filter(b => (b.status === 'Pending' || b.status === 'Confirmed') && new Date(b.slot_at).getTime() > n).sort((a, b) => new Date(a.slot_at) - new Date(b.slot_at))[0]; }
+function inLabel(iso){
+  const ms = new Date(iso) - Date.now(), h = Math.round(ms / 36e5);
+  if (sameDay(iso, new Date())) return h < 1 ? 'in under an hour' : 'today, in ' + h + (h === 1 ? ' hour' : ' hours');
+  if (sameDay(iso, new Date(Date.now() + 864e5))) return 'tomorrow';
+  return 'in ' + Math.round(h / 24) + ' days';
+}
+function nextCard(){
+  const b = S.user && nextBooking(); if (!b) return '';
+  const prov = S.provs.find(p => p.id === b.provider_id);
+  return `<div class="next"><h3>Your next look</h3><div class="big">${esc(b.service_name)} ${inLabel(b.slot_at)}</div><small>${esc(provName(b.provider_id))} · ${fmtAt(b.slot_at)}</small>
+    <div style="margin-top:10px"><button class="btn s" onclick="addCal('${b.id}')">Add to calendar</button>${prov && prov.pay_kind === 'send' ? `<button class="btn s o" onclick="wa('${waPhone(prov.pay_number)}','Hi, I booked ${esc(b.service_name)} on ${fmtAt(b.slot_at)} on Nywele & Ngozi.')">Message studio</button>` : ''}<button class="btn s o" onclick="go('mine')">Details</button></div></div>`;
+}
+function addCal(id){
+  const b = S.mine.find(x => x.id === id); if (!b) return;
+  const z = d => new Date(d).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''), st = new Date(b.slot_at), en = new Date(st.getTime() + 90 * 6e4);
+  const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Nywele and Ngozi//EN', 'BEGIN:VEVENT', 'UID:' + b.id + '@nywele-ngozi', 'DTSTAMP:' + z(new Date()), 'DTSTART:' + z(st), 'DTEND:' + z(en), 'SUMMARY:' + (b.service_name + ' at ' + provName(b.provider_id)).replace(/[,;\n]/g, ' '), 'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Your appointment is in 2 hours', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'})); a.download = 'appointment.ics'; document.body.appendChild(a); a.click(); a.remove(); toast('Calendar file ready. Open it to save the reminder.');
+}
+function exploreView(){
+  const campuses = [...new Set(S.provs.map(p => p.campus).filter(Boolean))];
+  const fav = S.fav.length ? `<button class="chip ${S.favOnly ? 'on' : ''}" onclick="S.favOnly=!S.favOnly;render()">♥ Saved</button>` : '';
+  return `<div class="top1"><h2>Who's doing your look this week?</h2>${campuses.length > 1 ? `<select class="pill" aria-label="Campus" onchange="setCampus(this.value)"><option value="All">All campuses</option>${campuses.map(c => `<option ${S.campus === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}</div>
+  <p class="lead">Real students with real free slots. Lock yours with a small M-Pesa deposit.</p>
+  ${nextCard()}
+  <input placeholder="Search a studio, campus or hostel" value="${esc(S.q)}" oninput="S.q=this.value;renderList()" id="sq" aria-label="Search">
+  <div class="chips"><button class="chip ${S.cat === 'All' ? 'on' : ''}" onclick="S.cat='All';render()">All</button>${CATS.map(c => `<button class="chip ${S.cat === c[0] ? 'on' : ''}" onclick="S.cat='${c[0]}';render()">${c[1]} ${c[0]}</button>`).join('')}${fav}</div>
+  ${freeRail()}${looksGrid()}${inspoBlock()}
+  <div class="sec"><h3>Studios</h3><small>${filt().length} near you</small></div>
+  <div id="plist">${listHtml(filt())}</div>`;
 }
 function listHtml(list){
   if (S.loading) return '<p class="mut">Loading studios…</p>';
-  if (!list.length) return emptyBrin(S.provs.length ? 'No match yet' : 'No studios here yet', S.provs.length ? 'Try another category or campus.' : 'Be the first stylist on campus. Opening a studio is free.', `<button class="btn" onclick="go('studio')">💅 Open my studio</button>`);
-  return list.map(p => { const st = S.stats[p.id], mp = minPrice(p); return `<button class="card prov" onclick="openDetail('${p.id}')"><div class="cv" style="background-image:url('${esc(cover(p))}')"><span>${catIcon(p.category)} ${esc(p.category)}</span></div><div class="bd"><b>${esc(p.name)}</b> <small>@${esc(p.handle)}</small><br><small>📍 ${esc(p.campus)}${p.hostel ? ' · ' + esc(p.hostel) : ''}</small><br><span class="stars">${st ? stars(st.rating) : ''}</span> <small>${st ? st.rating + ' (' + st.reviews + ')' : 'New studio'}</small>${mp ? ` <span class="tag">from ${KES(mp)}</span>` : ''}</div></button>`; }).join('');
+  if (!list.length) return emptyBrin(S.favOnly ? 'No saved studios yet' : S.provs.length ? 'No match yet' : 'No studios here yet', S.favOnly ? 'Tap the heart on a studio to keep it here.' : S.provs.length ? 'Try another category or campus.' : 'Be the first stylist on campus. Opening a studio is free.', S.provs.length ? '' : `<button class="btn" onclick="go('studio')">💅 Open my studio</button>`);
+  return list.map(p => { const st = S.stats[p.id], mp = minPrice(p); return `<div class="card prov"><button class="pv" onclick="openDetail('${p.id}')"><div class="cv" style="background-image:url('${esc(cover(p))}')">${mp ? `<span class="ptag">from ${KES(mp)}</span>` : ''}${freeTag(p)}</div><div class="bd"><b>${esc(p.name)}</b> <small>@${esc(p.handle)}</small><br><small>${catIcon(p.category)} ${esc(p.category)} · 📍 ${esc(p.campus)}${p.hostel ? ' · ' + esc(p.hostel) : ''}</small><br><span class="stars">${st ? stars(st.rating) : ''}</span> <small>${st ? st.rating + ' (' + st.reviews + ')' : 'New studio'}</small></div></button><button class="heart ${favOn(p.id) ? 'on' : ''}" onclick="toggleFav('${p.id}')" aria-label="${favOn(p.id) ? 'Remove from saved' : 'Save'} ${esc(p.name)}">${favOn(p.id) ? '♥' : '♡'}</button></div>`; }).join('');
 }
-function renderList(){ const q = S.q.trim().toLowerCase(); const list = S.provs.filter(p => (S.cat === 'All' || p.category === S.cat) && (S.campus === 'All' || p.campus === S.campus) && (!q || (p.name + ' ' + p.handle + ' ' + p.campus + ' ' + p.hostel).toLowerCase().includes(q))); $('plist').innerHTML = listHtml(list); }
+function renderList(){ $('plist').innerHTML = listHtml(filt()); }
 
 // ---------- provider detail + booking ----------
 function parseMpesa(t){
@@ -265,6 +402,7 @@ function mineView(){
     <small>${esc(provName(b.provider_id))} · ${fmtAt(b.slot_at)}</small>
     <div class="li"><div class="m">Total</div><b>${KES(b.total)}</b></div><div class="li"><div class="m">Deposit paid</div><b>${KES(b.deposit)}</b></div><div class="li"><div class="m">Balance at appointment</div><b>${KES(b.total - b.deposit)}</b></div>
     <small>${info[b.status]} · M-Pesa ${esc(b.mpesa_code)}</small><br>
+    ${canX && new Date(b.slot_at) > new Date() ? `<button class="btn s" onclick="addCal('${b.id}')">Add to calendar</button>` : ''}
     ${canX ? `<button class="btn s d" onclick="cancelBooking('${b.id}')">Cancel</button>` : ''}
     ${prov && prov.pay_kind === 'send' ? `<button class="btn s o" onclick="wa('${waPhone(prov.pay_number)}','Hi, I booked ${esc(b.service_name)} on ${fmtAt(b.slot_at)} on Nywele & Ngozi.')">💬 WhatsApp</button>` : ''}
     ${b.status === 'Completed' && !done ? `<button class="btn s" onclick="reviewOpen('${b.id}')">⭐ Leave a review</button>` : ''}</div>`; }).join('');
@@ -300,7 +438,7 @@ function studioView(){
   if (!S.user) return emptyBrin('Are you a stylist?', 'Open a free studio and start taking bookings. Sign in first.', `<button class="btn" onclick="needAuth()">Sign in</button>`);
   if (!S.studio) { loadStudio().then(render); return '<p class="mut">Loading…</p>'; }
   if (!S.studio.prov) return studioForm(null);
-  const T = S.st.tab, d = S.studio, tabs = [['bookings', '📅 Bookings'], ['services', '💅 Services'], ['times', '⏰ Times'], ['reviews', '⭐ Reviews'], ['earn', '💰 Earnings'], ['profile', '⚙️ Profile']];
+  const T = S.st.tab, d = S.studio, tabs = [['bookings', '📅 Bookings'], ['services', '💅 Services'], ['times', '⏰ Times'], ['looks', '📸 Looks'], ['reviews', '⭐ Reviews'], ['earn', '💰 Earnings'], ['profile', '⚙️ Profile']];
   const pend = d.bookings.filter(b => b.status === 'Pending').length;
   return `<div class="card" style="display:flex;gap:10px;align-items:center"><div style="flex:1"><b>${esc(d.prov.name)}</b><br><small>@${esc(d.prov.handle)} · ${esc(d.prov.campus)}</small></div><button class="btn s o" onclick="shareStudio('${d.prov.handle}')">📤 Share</button></div>
   <div class="chips">${tabs.map(t => `<button class="chip ${T === t[0] ? 'on' : ''}" onclick="S.st.tab='${t[0]}';render()">${t[1]}${t[0] === 'bookings' && pend ? ' (' + pend + ')' : ''}</button>`).join('')}</div>${studioTab(T, d)}`;
@@ -313,6 +451,10 @@ function studioTab(T, d){
     `<div class="card"><h3>Add a service</h3><input id="sn" maxlength="50" placeholder="Service name (e.g. Knotless braids)"><div class="row"><input id="sp" type="number" inputmode="numeric" placeholder="Price KSh"><input id="sd" type="number" inputmode="numeric" placeholder="Deposit KSh"></div><input id="su" maxlength="20" placeholder="How long? (e.g. 3 hrs)"><input id="sx" maxlength="200" placeholder="Short description (optional)"><button class="btn" onclick="svcAdd()">Add service</button><small>The deposit holds the slot. Customers pay it by M-Pesa to your ${d.prov.pay_kind === 'till' ? 'till' : 'number'}.</small></div>`;
   if (T === 'times') return `<div class="card"><h3>Open a time</h3><input id="tm" type="datetime-local"><button class="btn" onclick="slotAdd()">Add time</button><small>Add each time you can take a client. Booked times disappear from the list customers see.</small></div>` +
     (d.slots.filter(s => new Date(s.starts_at) > new Date()).map(s => `<div class="li"><div class="m"><b>${fmtAt(s.starts_at)}</b><small>${s.booked ? 'Booked' : 'Open'}</small></div>${s.booked ? '' : `<button class="x" onclick="slotDel('${s.id}')" aria-label="Remove">✕</button>`}</div>`).join('') || '<p class="mut">No upcoming times. Add some above.</p>');
+  if (T === 'looks') { const mine = S.looks.filter(l => l.provider_id === d.prov.id); return `<div class="card"><h3>Post a look</h3><small>Show your latest work. It appears in Latest looks for every student.</small>
+    <input id="lf" type="file" accept="image/*" aria-label="Photo of the look"><input id="ls" list="lsl" maxlength="30" placeholder="Style, e.g. Knotless braids" aria-label="Style"><datalist id="lsl">${Object.values(STYLES).flat().map(x => `<option>${x}</option>`).join('')}</datalist>
+    <input id="lc" maxlength="120" placeholder="Short caption (optional)" aria-label="Caption"><button class="btn" id="lb" onclick="lookPost()">Post look</button></div>` +
+    (mine.length ? `<div class="looks">${mine.map(l => `<div class="lk"><button class="ph" onclick="shareLook('${l.id}')" aria-label="Share ${esc(l.style)}"><img src="${esc(safeImg(l.image_url))}" alt="${esc(l.style)}" loading="lazy"><span>${esc(l.style)}${S.lc[l.id] ? ' · ♥ ' + S.lc[l.id] : ''}</span></button><button class="hrt" onclick="lookDel('${l.id}')" aria-label="Delete this look">🗑</button></div>`).join('')}</div><small>Tap a photo to share it on WhatsApp.</small>` : '<p class="mut">No looks yet. Post your first one.</p>'); }
   if (T === 'reviews') return d.reviews.length ? d.reviews.map(r => `<div class="card"><span class="stars">${stars(r.rating)}</span> <b>${esc(r.author_name)}</b> <small>· ${esc(r.service_name)}</small><p style="margin:6px 0">${esc(r.comment)}</p>${r.reply ? `<small><b>Your reply:</b> ${esc(r.reply)}</small>` : `<button class="btn s o" onclick="replyTo('${r.id}')">Reply</button>`}</div>`).join('') : emptyBrin('No reviews yet', 'Reviews appear after you mark an appointment done.');
   if (T === 'earn') { const now = Date.now(), ok = d.bookings.filter(b => b.status === 'Confirmed' || b.status === 'Completed'), wk = ok.filter(b => now - new Date(b.created_at) < 7 * 864e5), mo = ok.filter(b => now - new Date(b.created_at) < 30 * 864e5), sum = (a, f) => a.reduce((x, b) => x + f(b), 0), done = d.bookings.filter(b => b.status === 'Completed');
     return `<div class="card"><small>Deposits (last 30 days)</small><div class="big">${KES(sum(mo, b => b.deposit))}</div><div class="stats" style="margin-top:10px"><div><small>This week</small><b>${KES(sum(wk, b => b.deposit))}</b></div><div><small>Done jobs</small><b>${done.length}</b></div><div><small>Job value</small><b>${KES(sum(done, b => b.total))}</b></div></div></div><small>Deposits count once you confirm them. Balances are collected at the appointment, outside the app.</small>`; }
@@ -352,6 +494,15 @@ async function saveStudio(){
 }
 async function svcAdd(){ const p = num($('sp').value), dep = num($('sd').value), n = $('sn').value.trim(); if (n.length < 2 || !p) return toast('Add a name and a price.', 1); if (!dep || dep > p) return toast('The deposit must be more than 0 and not more than the price.', 1);
   const {error} = await sb.from('bty_services').insert({provider_id: S.studio.prov.id, name: n, category: S.studio.prov.category, duration: $('su').value.trim(), price: Math.round(p), deposit: Math.round(dep), description: $('sx').value.trim()}); if (error) return toast(error.message, 1); await Promise.all([loadStudio(), loadPublic()]); render(); toast('Service added ✓'); }
+async function lookPost(){
+  const f = $('lf').files[0], st = $('ls').value.trim(), cap = $('lc').value.trim();
+  if (!f) return toast('Choose a photo first.', 1); if (st.length < 2) return toast('Add the style name.', 1);
+  const b = $('lb'); b.disabled = true; b.textContent = 'Posting…';
+  try { const url = await upImg(f), {error} = await sb.rpc('bty_look_post', {p_image: url, p_style: st, p_caption: cap}); if (error) throw error; await loadLooks(); render(); toast('Look posted ✓'); }
+  catch (e) { toast(e.message || 'Could not post. Try again.', 1); b.disabled = false; b.textContent = 'Post look'; }
+}
+async function lookDel(id){ if (!confirm('Delete this look?')) return; const {error} = await sb.rpc('bty_look_delete', {p_look: id}); if (error) return toast(error.message, 1); await loadLooks(); render(); }
+function shareLook(id){ const l = S.looks.find(x => x.id === id); if (!l) return; const u = new URL('./?p=' + S.studio.prov.handle, location.href).href; wa('', 'New look: ' + l.style + (l.caption ? ' - ' + l.caption : '') + '\nBook me on Nywele & Ngozi: ' + u); }
 async function svcToggle(id, on){ await sb.from('bty_services').update({active: on}).eq('id', id); await Promise.all([loadStudio(), loadPublic()]); render(); }
 async function svcDel(id){ if (!confirm('Delete this service?')) return; const {error} = await sb.from('bty_services').delete().eq('id', id); if (error) return toast('Could not delete. Hide it instead.', 1); await Promise.all([loadStudio(), loadPublic()]); render(); }
 async function slotAdd(){ const v = $('tm').value; if (!v) return toast('Pick a date and time.', 1); const d = new Date(v); if (d <= new Date()) return toast('Pick a time in the future.', 1);
@@ -366,7 +517,7 @@ function go(t){ S.tab = t; render(); window.scrollTo(0, 0); if (t === 'studio' &
 function render(){
   const v = {explore: exploreView, mine: mineView, budget: budgetView, studio: studioView}[S.tab];
   const keep = document.activeElement && document.activeElement.id === 'sq';
-  $('app').innerHTML = v() + `<div class="foot"><a href="https://brinvoq.brinvoq.workers.dev/">Brinvoq for sellers</a><a href="https://brinvoq.brinvoq.workers.dev/market.html">Marketplace</a></div>` + (S.open ? detailSheet() : '') + (S.auth ? authSheet() : '') + (rv ? reviewSheet() : '');
+  $('app').innerHTML = v() + `<div class="foot"><a href="https://brinvoq.brinvoq.workers.dev/">Brinvoq for sellers</a><a href="https://brinvoq.brinvoq.workers.dev/market.html">Marketplace</a></div>` + (S.open ? detailSheet() : '') + (S.auth ? authSheet() : '') + (S.insp ? inspoSheet() : '') + (rv ? reviewSheet() : '');
   $('nav').innerHTML = TABS.map(t => `<button class="${S.tab === t[0] ? 'on' : ''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
   $('who').innerHTML = S.user ? '' : '<a href="#" onclick="needAuth();return false" style="color:inherit;font-weight:700">Sign in</a>';
   if (keep && $('sq')) { const e = $('sq'); e.focus(); e.setSelectionRange(e.value.length, e.value.length); }
