@@ -7,6 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#2a1230">
 <link rel="icon" href="icon-192.png">
+<meta name="twitter:card" content="summary">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,10 +16,10 @@
 <title>Glowlane: campus beauty, booked</title>
 <meta name="description" content="Find a braider, nail tech or makeup artist near your campus. Book a slot, pay a small M-Pesa deposit, and save for your next look.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Brinvoq">
-<meta property="og:title" content="Glowlane on Brinvoq: campus beauty, booked">
+<meta property="og:site_name" content="Glowlane">
+<meta property="og:title" content="Glowlane: campus beauty, booked">
 <meta property="og:description" content="Find a braider, nail tech or makeup artist near your hostel. Book a slot and pay a small deposit with M-Pesa.">
-<meta property="og:image" content="https://brinvoq.brinvoq.workers.dev/bty-hero.webp">
+<meta property="og:image" content="https://glowlane.brinvoq.workers.dev/icon-512.png">
 <style>
 :root{--bg:#fbf6f9;--card:#fff;--ink:#2a1230;--mut:#6f5d76;--pri:#e11d5a;--pri2:#be123c;--gold:#ffb627;--acc:#0e8a6a;--bad:#c2410c;--ok:#0e8a6a;--line:rgba(42,18,48,.13);--wash:#efe4f6;--onpri:#fff;--head:#2a1230;--font:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#170b1b;--card:#241230;--ink:#f8ecfb;--mut:#b9a3c2;--pri:#ff5c8a;--pri2:#ff7aa0;--gold:#ffc24a;--acc:#34d3a5;--bad:#fb923c;--ok:#34d3a5;--line:rgba(248,236,251,.16);--wash:#33193f;--onpri:#2a0a1b;--head:#0f0612}}
@@ -105,6 +106,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5
 nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px 8px;font-size:12px;font-weight:600}nav button span{display:block;font-size:22px}nav button.on{color:var(--pri);font-weight:800}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:90;max-width:90%;text-align:center}
 .toast.e{background:#b91c1c;color:#fff}
+.offbar{position:fixed;left:0;right:0;top:0;z-index:60;background:#c2410c;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:6px;transform:translateY(-100%);transition:transform .25s}.offbar.on{transform:none}.errc{margin:24px 14px;padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center}.errc h3{margin:0 0 6px}.errc p{margin:0 0 14px;color:var(--mut)}.skel{height:92px;border-radius:16px;margin:10px 14px;background:linear-gradient(90deg,var(--wash),var(--card),var(--wash));background-size:200% 100%;animation:sk 1.2s linear infinite}@keyframes sk{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.skel{animation:none}}
 .foot{text-align:center;font-size:13px;color:var(--mut);padding:8px}.foot a{color:var(--pri);margin:0 6px;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 [hidden]{display:none!important}
@@ -166,7 +168,9 @@ nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px 8px;
 'use strict';
 const SUPABASE_URL = 'https://inugsmnlodvfsbkpxuyb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cj84eL5811FNFUBZ-xtAXw_5A7-w4KX';
+if (!window.supabase) { document.getElementById('app').innerHTML = '<div class="errc"><h3>Cannot load Glowlane</h3><p>Check your internet connection and try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>'; throw new Error('supabase unavailable'); }
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPPORT_WA = ''; // support WhatsApp number in the form 2547XXXXXXXX. Leave empty to hide the contact link.
 const IMG_PREFIX = SUPABASE_URL + '/storage/v1/object/public/listing-images/';
 const safeImg = u => (typeof u === 'string' && u.startsWith(IMG_PREFIX)) ? u : '';
 const $ = id => document.getElementById(id);
@@ -198,9 +202,11 @@ const emptyBrin = (t, m, btn) => `<div class="bubble"><img src="brin.webp" alt="
 // ---------- data ----------
 async function loadPublic(){
   const [p, s, st] = await Promise.all([sb.from('bty_providers').select('*').eq('active', true).order('created_at', {ascending: false}).limit(100), sb.from('bty_services').select('*').eq('active', true).limit(1000), sb.from('bty_stats').select('*')]);
+  S.err = !!(p.error || s.error);
   S.provs = p.data || []; S.svc = {}; (s.data || []).forEach(x => (S.svc[x.provider_id] = S.svc[x.provider_id] || []).push(x));
   S.stats = {}; (st.data || []).forEach(x => S.stats[x.provider_id] = x); await Promise.all([loadFree(), loadLooks()]); S.loading = false;
 }
+async function retryLoad(){ S.loading = true; S.err = false; render(); try { await loadPublic(); } catch (e) { S.err = true; S.loading = false; } render(); }
 async function loadLooks(){
   try {
     const [l, c, t, m] = await Promise.all([sb.from('bty_looks').select('*').order('created_at', {ascending: false}).limit(60), sb.from('bty_look_counts').select('*'), sb.from('bty_trending').select('*'), S.user ? sb.from('bty_look_saves').select('look_id') : Promise.resolve({data: []})]);
@@ -351,6 +357,8 @@ function addCal(id){
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type: 'text/calendar'})); a.download = 'appointment.ics'; document.body.appendChild(a); a.click(); a.remove(); toast('Calendar file ready. Open it to save the reminder.');
 }
 function exploreView(){
+  if (S.loading) return '<div class="skel"></div><div class="skel"></div><div class="skel"></div>';
+  if (S.err && !S.provs.length) return `<div class="errc"><h3>Could not load studios</h3><p>Check your internet connection, then try again.</p><button class="btn" onclick="retryLoad()">Try again</button></div>`;
   const campuses = [...new Set(S.provs.map(p => p.campus).filter(Boolean))];
   const fav = S.fav.length ? `<button class="chip ${S.favOnly ? 'on' : ''}" onclick="S.favOnly=!S.favOnly;render()">♥ Saved</button>` : '';
   return `<div class="top1"><h2>Who's doing your look this week?</h2>${campuses.length > 1 ? `<select class="pill" aria-label="Campus" onchange="setCampus(this.value)"><option value="All">All campuses</option>${campuses.map(c => `<option ${S.campus === c ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>` : ''}</div>
@@ -392,7 +400,7 @@ function detailSheet(){
       <button class="btn o" onclick="pasteMsg()" style="margin:0 0 8px">📋 Paste the message I copied</button>
       <textarea id="mt" rows="3" maxlength="500" placeholder="Or paste it here: UAB1C2D3E4 Confirmed. Ksh${sel.deposit} paid to …">${esc(S.msgText)}</textarea>
       <button class="btn" onclick="submitBooking()">Book my slot</button><button class="btn o" onclick="S.bookStep=0;render()">Back</button>
-      <small>The studio checks its own M-Pesa and confirms your booking. If the time is taken before you finish, you will be told.</small></div>`;
+      <small>The studio checks its own M-Pesa and confirms your booking. If the time is taken before you finish, you will be told.</small><small style="display:block;margin-top:6px">You pay the studio directly. Glowlane does not hold your money. Ask the studio about refunds. <a href="terms.html">Terms</a></small></div>`;
   }
   return `<div class="sheet" onclick="if(event.target===this)closeDetail()"><div>
     <div class="top"><b style="font-size:19px">${esc(p.name)}</b><button class="x" onclick="closeDetail()" aria-label="Close">✕</button></div>
@@ -596,15 +604,16 @@ function go(t){ S.tab = t; render(); window.scrollTo(0, 0); if (t === 'studio' &
 function render(){
   const v = {explore: exploreView, mine: mineView, budget: budgetView, studio: studioView}[S.tab];
   const keep = document.activeElement && document.activeElement.id === 'sq';
-  $('app').innerHTML = v() + `<div class="foot"><a href="https://brinvoq.brinvoq.workers.dev/">Brinvoq for sellers</a><a href="https://brinvoq.brinvoq.workers.dev/market.html">Marketplace</a></div>` + (S.open ? detailSheet() : '') + (S.auth ? authSheet() : '') + (S.insp ? inspoSheet() : '') + (rv ? reviewSheet() : '');
+  $('app').innerHTML = v() + `<div class="foot"><a href="https://brinvoq.brinvoq.workers.dev/">Brinvoq for sellers</a><a href="https://brinvoq.brinvoq.workers.dev/market.html">Marketplace</a></div><div class="foot"><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>` + (S.open ? detailSheet() : '') + (S.auth ? authSheet() : '') + (S.insp ? inspoSheet() : '') + (rv ? reviewSheet() : '');
   $('nav').innerHTML = TABS.map(t => `<button class="${S.tab === t[0] ? 'on' : ''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
   $('who').innerHTML = S.user ? '' : '<a href="#" onclick="needAuth();return false" style="color:inherit;font-weight:700">Sign in</a>';
   if (keep && $('sq')) { const e = $('sq'); e.focus(); e.setSelectionRange(e.value.length, e.value.length); }
 }
+(function(){ const b = document.createElement('div'); b.className = 'offbar'; b.setAttribute('role', 'status'); b.textContent = 'You are offline. Some things will not work until you are back online.'; document.body.appendChild(b); const u = () => b.classList.toggle('on', !navigator.onLine); addEventListener('online', () => { u(); if (S.err) retryLoad(); }); addEventListener('offline', u); u(); })();
 (async function init(){
   render();
   const {data} = await sb.auth.getSession(); S.user = data.session ? data.session.user : null;
-  await Promise.all([loadPublic(), loadMine()]); render();
+  try { await Promise.all([loadPublic(), loadMine()]); } catch (e) { S.err = true; S.loading = false; } render();
   const h = new URLSearchParams(location.search).get('p'); const p = h && S.provs.find(x => x.handle === h.toLowerCase()); if (p) openDetail(p.id);
 })();
 document.addEventListener('visibilitychange', async () => { if (!document.hidden && S.open && S.bookStep === 1 && !($('mt') || {}).value) { try { useMsg(await navigator.clipboard.readText(), true); } catch (e) { /* needs permission */ } } if (!document.hidden && S.user) { loadMine().then(() => { if (S.tab === 'mine') render(); }); if (S.tab === 'studio' && S.studio && S.studio.prov) loadStudio().then(render); } });
