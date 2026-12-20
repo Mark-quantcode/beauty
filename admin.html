@@ -45,6 +45,18 @@ async function doCode(id){
   if (error) { $('m').textContent = 'That code did not work. Try the newest one.'; return; }
   dash();
 }
+async function setup2(){
+  const {data: f} = await sb.auth.mfa.listFactors();
+  for (const x of (f && f.all || [])) if (x.status !== 'verified') await sb.auth.mfa.unenroll({factorId: x.id});
+  const {data, error} = await sb.auth.mfa.enroll({factorType: 'totp', friendlyName: 'Admin ' + Date.now()});
+  if (error) { alert(error.message); return; }
+  app.innerHTML = `<div class="card"><h2 style="margin-top:0">Set up 2-step code</h2><p class="mut">1. Open an authenticator app (Google Authenticator, Authy, Microsoft Authenticator).<br>2. Scan this picture, or add a key by hand using the key below.<br>3. Type the 6-digit number it shows.</p><div style="background:#fff;border-radius:12px;padding:10px;text-align:center"><img src="${esc(data.totp.qr_code)}" alt="QR code" width="200" height="200"></div><p class="mut" style="word-break:break-all">Key: <b>${esc(data.totp.secret)}</b></p><input id="c" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456"><p class="msg" id="m"></p><button onclick="finish2('${esc(data.id)}')">Confirm</button></div>`;
+}
+async function finish2(id){
+  const {error} = await sb.auth.mfa.challengeAndVerify({factorId: id, code: $('c').value.trim()});
+  if (error) { $('m').textContent = 'That code did not work. Type the newest one.'; return; }
+  dash();
+}
 async function out(){ await sb.auth.signOut(); msg = ''; login(); }
 const TILES = [['accounts', 'People'], ['accounts_7d', 'New this week'], ['studios', 'Studios'], ['studios_live', 'Studios live'], ['slots_open', 'Open slots'], ['bookings', 'Bookings'], ['bookings_7d', 'Bookings this week'], ['bookings_pending', 'Waiting for deposit'], ['bookings_done', 'Completed'], ['looks', 'Looks'], ['looks_7d', 'Looks this week'], ['look_saves', 'Look saves'], ['reviews', 'Reviews'], ['reports', 'Reports']];
 const HUB = [['chamas', 'Chamas'], ['chama_members', 'Chama members'], ['gigs', 'Gigs'], ['notices', 'Notices'], ['hub_posts_7d', 'Posts this week'], ['hub_hidden', 'Hidden posts']];
@@ -52,7 +64,10 @@ async function dash(){
   $('hb').innerHTML = '<button onclick="dash()">Refresh</button> <button onclick="out()">Sign out</button>';
   app.innerHTML = '<p class="mut">Loading…</p>';
   const [st, ac, rp, hp] = await Promise.all([sb.rpc('admin_glow_stats'), sb.rpc('admin_glow_activity'), sb.rpc('admin_glow_reports'), sb.rpc('admin_glow_hub_reported')]);
-  if (st.error) { const na = /not allowed/i.test(st.error.message); app.innerHTML = `<div class="card"><h2 style="margin-top:0">${na ? 'Not allowed' : 'Could not load'}</h2><p class="mut">${na ? 'This account is not an admin, or the 2-step check is missing. Sign out and sign in with the admin account.' : esc(st.error.message) + (/function|schema cache/i.test(st.error.message) ? ' The admin_v16.sql file has not been run yet.' : '')}</p></div>`; return; }
+  if (st.error) {
+    const na = /not allowed/i.test(st.error.message); let setup = '';
+    if (na) { const {data: f} = await sb.auth.mfa.listFactors(); if (!(f && f.totp || []).some(x => x.status === 'verified')) setup = '<p class="mut"><b>This account has no 2-step code yet.</b> Set one up, then come back.</p><button onclick="setup2()">Set up 2-step code</button>'; }
+    app.innerHTML = `<div class="card"><h2 style="margin-top:0">${na ? 'Not allowed' : 'Could not load'}</h2><p class="mut">${na ? 'This account is not on the admin list, or the 2-step check is missing. If you just set up a code, sign out and sign in again.' : esc(st.error.message) + (/function|schema cache/i.test(st.error.message) ? ' The admin_v16.sql file has not been run yet.' : '')}</p>${setup}</div>`; return; }
   const s = st.data || {}, tile = t => `<div class="t"><b>${esc(s[t[0]] ?? 0)}</b><span>${esc(t[1])}</span></div>`;
   const reps = (rp.data || []).map(r => `<div class="li"><div><span class="k">${esc(r.kind)}</span><b>${esc(r.title)}</b><small>${esc(r.reports)} report${r.reports > 1 ? 's' : ''}: ${esc(r.reasons)} · ${ago(r.last_at)}${r.hidden ? ' · <b>hidden</b>' : ''}</small></div><button class="s ${r.hidden ? 'o' : ''}" onclick="act('${r.kind}','${esc(r.target_id)}',${r.hidden})">${r.kind === 'studio' ? (r.hidden ? 'Restore' : 'Hide') : (r.hidden ? 'Restore' : 'Hide')}</button></div>`).join('');
   const hubs = (hp.data || []).map(r => `<div class="li"><div><span class="k">hub ${esc(r.kind)}</span><b>${esc(r.title)}</b><small>by ${esc(r.poster)} · ${esc(r.reports)} report${r.reports === 1 ? '' : 's'} · ${ago(r.created_at)}${r.hidden ? ' · <b>hidden</b>' : ''}</small></div><button class="s ${r.hidden ? 'o' : ''}" onclick="act('hub','${esc(r.id)}',${r.hidden})">${r.hidden ? 'Restore' : 'Hide'}</button></div>`).join('');
