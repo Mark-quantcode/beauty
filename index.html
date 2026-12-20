@@ -106,6 +106,7 @@ nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1.5
 nav button{flex:1;border:0;background:none;color:var(--mut);padding:9px 2px 8px;font-size:12px;font-weight:600}nav button span{display:block;font-size:22px}nav button.on{color:var(--pri);font-weight:800}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:90;max-width:90%;text-align:center}
 .toast.e{background:#b91c1c;color:#fff}
+.looks .flag{position:absolute;left:8px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(20,6,26,.5);color:#fff;font-size:13px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;opacity:.8}.rsn{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}.linkb{background:none;border:0;color:var(--pri);font:inherit;font-weight:600;text-decoration:underline;padding:6px 0;cursor:pointer}
 .offbar{position:fixed;left:0;right:0;top:0;z-index:60;background:#c2410c;color:#fff;text-align:center;font-size:13px;font-weight:700;padding:6px;transform:translateY(-100%);transition:transform .25s}.offbar.on{transform:none}.errc{margin:24px 14px;padding:22px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center}.errc h3{margin:0 0 6px}.errc p{margin:0 0 14px;color:var(--mut)}.skel{height:92px;border-radius:16px;margin:10px 14px;background:linear-gradient(90deg,var(--wash),var(--card),var(--wash));background-size:200% 100%;animation:sk 1.2s linear infinite}@keyframes sk{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.skel{animation:none}}
 .foot{text-align:center;font-size:13px;color:var(--mut);padding:8px}.foot a{color:var(--pri);margin:0 6px;font-weight:600}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -170,7 +171,7 @@ const SUPABASE_URL = 'https://inugsmnlodvfsbkpxuyb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_cj84eL5811FNFUBZ-xtAXw_5A7-w4KX';
 if (!window.supabase) { document.getElementById('app').innerHTML = '<div class="errc"><h3>Cannot load Glowlane</h3><p>Check your internet connection and try again.</p><button class="btn" onclick="location.reload()">Try again</button></div>'; throw new Error('supabase unavailable'); }
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const SUPPORT_WA = ''; // support WhatsApp number in the form 2547XXXXXXXX. Leave empty to hide the contact link.
+const SUPPORT_WA = '254711867543'; // support WhatsApp number in the form 2547XXXXXXXX. Leave empty to hide the contact link.
 const IMG_PREFIX = SUPABASE_URL + '/storage/v1/object/public/listing-images/';
 const safeImg = u => (typeof u === 'string' && u.startsWith(IMG_PREFIX)) ? u : '';
 const $ = id => document.getElementById(id);
@@ -248,16 +249,48 @@ async function doSignIn(){
   const email = loginId($('ae').value); if (!email) return toast('Enter your email, or your phone like 0712 345 678.', 1);
   const {error} = await sb.auth.signInWithPassword({email, password: $('ap').value});
   if (error) return toast(error.message === 'Invalid login credentials' ? 'Wrong email/phone or password.' : error.message, 1);
-  S.auth = false;
+  S.auth = false; S.authMode = '';
 }
-sb.auth.onAuthStateChange((ev, session) => { S.user = session ? session.user : null; if (ev === 'SIGNED_OUT') { S.mine = []; S.studio = null; } refreshAll(); });
+sb.auth.onAuthStateChange((ev, session) => { if (ev === 'PASSWORD_RECOVERY') S.recover = true; S.user = session ? session.user : null; if (ev === 'SIGNED_OUT') { S.mine = []; S.studio = null; } refreshAll(); });
 async function refreshAll(){ await Promise.all([loadPublic(), loadMine(), S.tab === 'studio' || S.studio ? loadStudio() : 0]); render(); }
+const REASONS = [['fake', 'Fake studio or look'], ['stolen', 'Photo is not theirs'], ['scam', 'Scam or asks for money in a strange way'], ['inappropriate', 'Offensive or inappropriate'], ['other', 'Something else']];
+function reportOpen(kind, id){ if (!S.user) return needAuth(); S.rep = {kind, id}; render(); }
+function reportSheet(){
+  return `<div class="sheet" onclick="if(event.target===this){S.rep=null;render()}"><div><div class="top"><b style="font-size:18px">Report this ${S.rep.kind}</b><button class="x" onclick="S.rep=null;render()" aria-label="Close">✕</button></div>
+  <p class="mut" style="margin-top:0">What is wrong? We check every report.</p>${REASONS.map(r => `<button class="rsn" onclick="reportSend('${r[0]}')">${r[1]}</button>`).join('')}</div></div>`;
+}
+async function reportSend(reason){
+  const r = S.rep; S.rep = null; render(); if (!r) return;
+  const {error} = await sb.rpc('bty_report', {p_kind: r.kind, p_id: r.id, p_reason: reason});
+  if (error) return toast(error.message, 1); toast('Thank you. We will check it.'); if (r.kind === 'look') loadLooks().then(render);
+}
+// ---------- forgot / reset password ----------
+function forgotOpen(){ S.authMode = 'forgot'; render(); }
+async function doForgot(){
+  const v = ($('ae').value || '').trim();
+  if (!v.includes('@')) { toast('Phone accounts cannot reset by email. Opening WhatsApp so we can help you.', 1); return wa(SUPPORT_WA, 'Hi Glowlane, I forgot my password. My phone number is ' + v + '.'); }
+  const {error} = await sb.auth.resetPasswordForEmail(v.toLowerCase(), {redirectTo: location.origin + location.pathname});
+  if (error) return toast(error.message, 1);
+  S.authMode = ''; S.auth = false; render(); toast('Check your email for the reset link.');
+}
+function recoverSheet(){
+  return `<div class="sheet"><div><div class="top"><b style="font-size:18px">Set a new password</b></div>
+  <label>New password</label><input id="np" type="password" autocomplete="new-password" placeholder="At least 8 characters"><button class="btn" onclick="doRecover()">Save password</button></div></div>`;
+}
+async function doRecover(){
+  const pw = $('np').value; if (pw.length < 8) return toast('Use at least 8 characters.', 1);
+  const {error} = await sb.auth.updateUser({password: pw}); if (error) return toast(error.message, 1);
+  S.recover = false; render(); toast('Password changed ✓');
+}
 function authSheet(){
+  if (S.authMode === 'forgot') return `<div class="sheet" onclick="if(event.target===this){S.auth=false;S.authMode='';render()}"><div><div class="top"><b style="font-size:18px">Reset your password</b><button class="x" onclick="S.auth=false;S.authMode='';render()" aria-label="Close">✕</button></div>
+  <p class="mut" style="margin-top:0">Enter your email. We will send a link to set a new one.</p><label>Email</label><input id="ae" type="email" autocomplete="email" placeholder="you@email.com"><button class="btn" onclick="doForgot()">Send reset link</button>
+  <button class="linkb" onclick="S.authMode='';render()">Back to sign in</button><small style="display:block">Signed up with a phone number? Contact us from the <a href="help.html">Help page</a>.</small></div></div>`;
   return `<div class="sheet" onclick="if(event.target===this){S.auth=false;render()}"><div><div class="top"><b style="font-size:18px">Sign in to continue</b><button class="x" onclick="S.auth=false;render()" aria-label="Close">✕</button></div>
   <p class="mut" style="margin-top:0">Use your Brinvoq account.</p>
   <label>Email or phone</label><input id="ae" autocomplete="username" placeholder="0712 345 678 or you@email.com">
   <label>Password</label><input id="ap" type="password" autocomplete="current-password">
-  <button class="btn" onclick="doSignIn()">Sign in</button>
+  <button class="btn" onclick="doSignIn()">Sign in</button><button class="linkb" onclick="forgotOpen()">Forgot password?</button>
   <a class="btn o" href="https://brinvoq.brinvoq.workers.dev/">Create a free account</a><small style="display:block;text-align:center;margin-top:6px">One free Brinvoq account works here too. Create it on Brinvoq, then sign in here.</small>
   <small>Create your account on Brinvoq, then come back to this page.</small></div></div>`;
 }
@@ -328,7 +361,7 @@ function feedLooks(){
 function latestLooks(){
   if (!S.looks.length) return '';
   const list = feedLooks().slice(0, 24), tr = S.trend.length ? `<div class="chips" aria-label="Trending styles">${S.trend.slice(0, 6).map(t => `<button class="chip ${S.ls.toLowerCase() === t.style.toLowerCase() ? 'on' : ''}" onclick="S.ls=S.ls.toLowerCase()==='${esc(t.style).replace(/'/g, "\\'")}'.toLowerCase()?'':'${esc(t.style).replace(/'/g, "\\'")}';render()">🔥 ${esc(t.style)}</button>`).join('')}</div>` : '';
-  return `<div class="sec"><h3>Latest looks</h3><small>${S.trend.length ? 'Trending now' : 'Fresh from campus'}</small></div>${tr}` + (list.length ? `<div class="looks">${list.map(l => { const p = S.provs.find(x => x.id === l.provider_id), n = S.lc[l.id] || 0; return `<div class="lk"><button class="ph" onclick="openDetail('${p.id}')" aria-label="${esc(l.style)} by ${esc(p.name)}. Tap to book"><img src="${esc(safeImg(l.image_url))}" alt="${esc(l.style)} by ${esc(p.name)}" loading="lazy"><span>${esc(l.style)} · ${esc(p.name)}</span></button><button class="hrt ${lookOn(l.id) ? 'on' : ''}" onclick="toggleLook('${l.id}')" aria-label="${lookOn(l.id) ? 'Remove from saved' : 'Save this look'}">${lookOn(l.id) ? '♥' : '♡'}${n ? `<b>${n}</b>` : ''}</button></div>`; }).join('')}</div>` : `<p class="mut">No looks like that yet. <a href="#" onclick="S.ls='';S.cat='All';render();return false">Show all</a></p>`);
+  return `<div class="sec"><h3>Latest looks</h3><small>${S.trend.length ? 'Trending now' : 'Fresh from campus'}</small></div>${tr}` + (list.length ? `<div class="looks">${list.map(l => { const p = S.provs.find(x => x.id === l.provider_id), n = S.lc[l.id] || 0; return `<div class="lk"><button class="ph" onclick="openDetail('${p.id}')" aria-label="${esc(l.style)} by ${esc(p.name)}. Tap to book"><img src="${esc(safeImg(l.image_url))}" alt="${esc(l.style)} by ${esc(p.name)}" loading="lazy"><span>${esc(l.style)} · ${esc(p.name)}</span></button><button class="flag" onclick="reportOpen('look','${l.id}')" aria-label="Report this look">⚑</button><button class="hrt ${lookOn(l.id) ? 'on' : ''}" onclick="toggleLook('${l.id}')" aria-label="${lookOn(l.id) ? 'Remove from saved' : 'Save this look'}">${lookOn(l.id) ? '♥' : '♡'}${n ? `<b>${n}</b>` : ''}</button></div>`; }).join('')}</div>` : `<p class="mut">No looks like that yet. <a href="#" onclick="S.ls='';S.cat='All';render();return false">Show all</a></p>`);
 }
 function looksGrid(){
   if (S.looks.length) return latestLooks();
@@ -408,7 +441,7 @@ function detailSheet(){
     <small>@${esc(p.handle)} · 📍 ${esc(p.campus)}${p.hostel ? ' · ' + esc(p.hostel) : ''}</small><br>
     <span class="stars">${st ? stars(st.rating) : ''}</span> <small>${st ? st.rating + ' (' + st.reviews + ' reviews)' : 'New studio, no reviews yet'}</small>
     ${p.bio ? `<p>${esc(p.bio)}</p>` : ''}
-    <button class="btn s o" onclick="shareStudio('${p.handle}')">📤 Share this studio</button>
+    <button class="btn s o" onclick="shareStudio('${p.handle}')">📤 Share this studio</button> <button class="linkb" onclick="reportOpen('studio','${p.id}')">⚑ Report this studio</button>
     <h2>1. Pick a service</h2>${svcs.length ? svcs.map(x => `<button class="opt ${S.pick.svc === x.id ? 'on' : ''}" onclick="S.pick.svc='${x.id}';S.bookStep=0;render()"><b><span>${esc(x.name)}</span><span>${KES(x.price)}</span></b><small>${esc(x.duration)}${x.duration ? ' · ' : ''}deposit ${KES(x.deposit)}${x.description ? '<br>' + esc(x.description) : ''}</small></button>`).join('') : '<p class="mut">No services listed yet.</p>'}
     <h2>2. Pick a time</h2>${!S.det ? '<p class="mut">Loading…</p>' : slots.length ? Object.entries(days).map(([d, a]) => `<small>${esc(d)}</small><div class="slots" style="margin:4px 0 10px">${a.map(s => `<button class="slot ${S.pick.slot === s.id ? 'on' : ''}" onclick="S.pick.slot='${s.id}';S.bookStep=0;render()">${timeOf(s.starts_at)}</button>`).join('')}</div>`).join('') : '<p class="mut">No open times right now. Check back soon.</p>'}
     ${book || (svcs.length && slots.length ? '<small>Pick a service and a time to continue.</small>' : '')}
@@ -604,7 +637,7 @@ function go(t){ S.tab = t; render(); window.scrollTo(0, 0); if (t === 'studio' &
 function render(){
   const v = {explore: exploreView, mine: mineView, budget: budgetView, studio: studioView}[S.tab];
   const keep = document.activeElement && document.activeElement.id === 'sq';
-  $('app').innerHTML = v() + `<div class="foot"><a href="https://brinvoq.brinvoq.workers.dev/">Brinvoq for sellers</a><a href="https://brinvoq.brinvoq.workers.dev/market.html">Marketplace</a></div><div class="foot"><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>` + (S.open ? detailSheet() : '') + (S.auth ? authSheet() : '') + (S.insp ? inspoSheet() : '') + (rv ? reviewSheet() : '');
+  $('app').innerHTML = v() + `<div class="foot"><a href="https://brinvoq.brinvoq.workers.dev/">Brinvoq for sellers</a><a href="https://brinvoq.brinvoq.workers.dev/market.html">Marketplace</a></div><div class="foot"><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>` + (S.open ? detailSheet() : '') + (S.auth ? authSheet() : '') + (S.rep ? reportSheet() : '') + (S.recover ? recoverSheet() : '') + (S.insp ? inspoSheet() : '') + (rv ? reviewSheet() : '');
   $('nav').innerHTML = TABS.map(t => `<button class="${S.tab === t[0] ? 'on' : ''}" onclick="go('${t[0]}')"><span>${t[1]}</span>${t[2]}</button>`).join('');
   $('who').innerHTML = S.user ? '' : '<a href="#" onclick="needAuth();return false" style="color:inherit;font-weight:700">Sign in</a>';
   if (keep && $('sq')) { const e = $('sq'); e.focus(); e.setSelectionRange(e.value.length, e.value.length); }
