@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://inugsmnlodvfsbkpxuyb.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2a1230">
+<title>Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
+<style>
+:root{--bg:#f6f2f8;--card:#fff;--ink:#2a1230;--mut:#6f5d76;--pri:#e11d5a;--line:rgba(42,18,48,.13);--ok:#0e8a6a;--bad:#c2410c}
+@media(prefers-color-scheme:dark){:root{--bg:#150a19;--card:#221130;--ink:#f8ecfb;--mut:#b9a3c2;--pri:#ff5c8a;--line:rgba(248,236,251,.16);--ok:#34d3a5;--bad:#fb923c}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#2a1230;color:#fbf6f9;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}header b{font-size:18px}
+main{max-width:720px;margin:auto;padding:14px 14px 60px}h2{font-size:17px;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin:6px 0}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 16px;background:var(--pri);color:#fff;cursor:pointer}button.o{background:none;color:var(--pri);border:1px solid var(--pri)}button.s{padding:7px 12px;font-size:14px}header button{background:none;border:1px solid #fff5;color:#fff;padding:6px 12px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.t{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center}.t b{display:block;font-size:24px;line-height:1.1}.t span{font-size:12px;color:var(--mut)}
+.li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}.li:first-child{border-top:0}.li small{color:var(--mut);display:block}.k{font-size:12px;font-weight:700;color:var(--pri);margin-right:6px}
+.msg{color:var(--bad);font-size:14px;min-height:20px}.mut{color:var(--mut);font-size:14px}.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--mut)}
+@media(max-width:380px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<header><b>Admin</b><span id="hb"></span></header>
+<main id="app"></main>
+<script>
+const sb = supabase.createClient('https://inugsmnlodvfsbkpxuyb.supabase.co', 'sb_publishable_cj84eL5811FNFUBZ-xtAXw_5A7-w4KX');
+const $ = id => document.getElementById(id), esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const app = $('app'); let msg = '';
+const loginId = v => { v = (v || '').trim(); if (v.includes('@')) return v.toLowerCase(); let d = v.replace(/\D/g, ''); if (d.startsWith('0')) d = '254' + d.slice(1); else if (/^[17]\d{8}$/.test(d)) d = '254' + d; return /^254\d{9}$/.test(d) ? d + '@phone.brinvoq.invalid' : null; };
+const ago = iso => { const m = Math.max(1, Math.round((Date.now() - new Date(iso)) / 6e4)); return m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+function login(){ app.innerHTML = `<div class="card"><h2 style="margin-top:0">Sign in</h2><input id="e" autocomplete="username" placeholder="Email or phone"><input id="p" type="password" autocomplete="current-password" placeholder="Password"><p class="msg" id="m">${esc(msg)}</p><button onclick="doLogin()">Sign in</button></div>`; $('hb').innerHTML = ''; }
+function codeScreen(factor){ app.innerHTML = `<div class="card"><h2 style="margin-top:0">2-step code</h2><p class="mut">Open your authenticator app and type the 6-digit code.</p><input id="c" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456"><p class="msg" id="m"></p><button onclick="doCode('${esc(factor)}')">Continue</button></div>`; }
+async function doLogin(){
+  const email = loginId($('e').value); if (!email) { $('m').textContent = 'Enter your email, or phone like 0712 345 678.'; return; }
+  const {error} = await sb.auth.signInWithPassword({email, password: $('p').value});
+  if (error) { $('m').textContent = error.message === 'Invalid login credentials' ? 'Wrong email/phone or password.' : error.message; return; }
+  await start();
+}
+async function start(){
+  const {data: s} = await sb.auth.getSession(); if (!s.session) return login();
+  const {data: a} = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (a && a.nextLevel === 'aal2' && a.currentLevel !== 'aal2') { const {data: f} = await sb.auth.mfa.listFactors(); const t = (f && f.totp || []).find(x => x.status === 'verified'); if (t) return codeScreen(t.id); }
+  dash();
+}
+async function doCode(id){
+  const {error} = await sb.auth.mfa.challengeAndVerify({factorId: id, code: $('c').value.trim()});
+  if (error) { $('m').textContent = 'That code did not work. Try the newest one.'; return; }
+  dash();
+}
+async function out(){ await sb.auth.signOut(); msg = ''; login(); }
+const TILES = [['accounts', 'People'], ['accounts_7d', 'New this week'], ['studios', 'Studios'], ['studios_live', 'Studios live'], ['slots_open', 'Open slots'], ['bookings', 'Bookings'], ['bookings_7d', 'Bookings this week'], ['bookings_pending', 'Waiting for deposit'], ['bookings_done', 'Completed'], ['looks', 'Looks'], ['looks_7d', 'Looks this week'], ['look_saves', 'Look saves'], ['reviews', 'Reviews'], ['reports', 'Reports']];
+const HUB = [['chamas', 'Chamas'], ['chama_members', 'Chama members'], ['gigs', 'Gigs'], ['notices', 'Notices'], ['hub_posts_7d', 'Posts this week'], ['hub_hidden', 'Hidden posts']];
+async function dash(){
+  $('hb').innerHTML = '<button onclick="dash()">Refresh</button> <button onclick="out()">Sign out</button>';
+  app.innerHTML = '<p class="mut">Loading…</p>';
+  const [st, ac, rp, hp] = await Promise.all([sb.rpc('admin_glow_stats'), sb.rpc('admin_glow_activity'), sb.rpc('admin_glow_reports'), sb.rpc('admin_glow_hub_reported')]);
+  if (st.error) { const na = /not allowed/i.test(st.error.message); app.innerHTML = `<div class="card"><h2 style="margin-top:0">${na ? 'Not allowed' : 'Could not load'}</h2><p class="mut">${na ? 'This account is not an admin, or the 2-step check is missing. Sign out and sign in with the admin account.' : esc(st.error.message) + (/function|schema cache/i.test(st.error.message) ? ' The admin_v16.sql file has not been run yet.' : '')}</p></div>`; return; }
+  const s = st.data || {}, tile = t => `<div class="t"><b>${esc(s[t[0]] ?? 0)}</b><span>${esc(t[1])}</span></div>`;
+  const reps = (rp.data || []).map(r => `<div class="li"><div><span class="k">${esc(r.kind)}</span><b>${esc(r.title)}</b><small>${esc(r.reports)} report${r.reports > 1 ? 's' : ''}: ${esc(r.reasons)} · ${ago(r.last_at)}${r.hidden ? ' · <b>hidden</b>' : ''}</small></div><button class="s ${r.hidden ? 'o' : ''}" onclick="act('${r.kind}','${esc(r.target_id)}',${r.hidden})">${r.kind === 'studio' ? (r.hidden ? 'Restore' : 'Hide') : (r.hidden ? 'Restore' : 'Hide')}</button></div>`).join('');
+  const hubs = (hp.data || []).map(r => `<div class="li"><div><span class="k">hub ${esc(r.kind)}</span><b>${esc(r.title)}</b><small>by ${esc(r.poster)} · ${esc(r.reports)} report${r.reports === 1 ? '' : 's'} · ${ago(r.created_at)}${r.hidden ? ' · <b>hidden</b>' : ''}</small></div><button class="s ${r.hidden ? 'o' : ''}" onclick="act('hub','${esc(r.id)}',${r.hidden})">${r.hidden ? 'Restore' : 'Hide'}</button></div>`).join('');
+  const feed = (ac.data || []).map(r => `<div class="li"><div><span class="k">${esc(r.kind)}</span>${esc(r.detail)}</div><small>${ago(r.ts)}</small></div>`).join('');
+  app.innerHTML = `<h2>Needs attention</h2><div class="card">${reps || hubs ? reps + hubs : '<p class="mut" style="margin:0">Nothing reported. All clear.</p>'}</div>
+  <h2>Glowlane</h2><div class="grid">${TILES.map(tile).join('')}</div><h2>Hub</h2><div class="grid">${HUB.map(tile).join('')}</div>
+  <h2>Latest activity</h2><div class="card">${feed || '<p class="mut" style="margin:0">No activity yet.</p>'}</div>`;
+}
+async function act(kind, id, hidden){
+  const next = !hidden;
+  if (!confirm(next ? 'Hide this ' + kind + ' from the public?' : 'Show this ' + kind + ' again?')) return;
+  const r = kind === 'studio' ? await sb.rpc('admin_set_studio', {p_id: id, p_active: !next}) : kind === 'look' ? await sb.rpc('admin_set_look', {p_id: id, p_hidden: next}) : await sb.rpc('admin_set_hub_post', {p_id: id, p_hidden: next});
+  if (r.error) return alert(r.error.message); dash();
+}
+start().catch(() => login());
+</script></body></html>
