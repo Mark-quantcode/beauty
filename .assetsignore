@@ -1,1 +1,9 @@
 
+.git
+.wrangler
+.assetsignore
+wrangler.jsonc
+node_modules
+*.sql
+*.zip
+*.md
