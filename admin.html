@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://inugsmnlodvfsbkpxuyb.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://inugsmnlodvfsbkpxuyb.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'; manifest-src 'self'; worker-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#2a1230">
 <title>Admin</title>
-<link rel="manifest" href="admin.webmanifest"><link rel="icon" href="admin-192.png"><link rel="apple-touch-icon" href="admin-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="admin-manifest.json"><link rel="icon" href="admin-192.png"><link rel="apple-touch-icon" href="admin-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" integrity="sha384-A97u3Qnt9GZHURO9YJZRe7VQgGUeFzcv6I1oIGnUTxQrCxnpQMwR0/G8F2zt9abZ" crossorigin="anonymous"></script>
 <style>
 :root{--bg:#f6f2f8;--card:#fff;--ink:#2a1230;--mut:#6f5d76;--pri:#e11d5a;--line:rgba(42,18,48,.13);--ok:#0e8a6a;--bad:#c2410c}
@@ -83,5 +83,6 @@ async function act(kind, id, hidden){
   const r = kind === 'studio' ? await sb.rpc('admin_set_studio', {p_id: id, p_active: !next}) : kind === 'look' ? await sb.rpc('admin_set_look', {p_id: id, p_hidden: next}) : await sb.rpc('admin_set_hub_post', {p_id: id, p_hidden: next});
   if (r.error) return alert(r.error.message); dash();
 }
+try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js'); } catch (e) { /* install needs it, the page works without */ }
 start().catch(() => login());
 </script></body></html>
