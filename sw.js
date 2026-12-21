@@ -1,4 +1,4 @@
-const CACHE = "gl-v4";
+const CACHE = "gl-v5";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./help.html", "./privacy.html", "./terms.html"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener("message", e => { if (e.data === "skip") self.skipWaiting(); });

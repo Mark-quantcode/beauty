@@ -64,7 +64,7 @@ const HUB = [['chamas', 'Chamas'], ['chama_members', 'Chama members'], ['gigs', 
 async function dash(){
   $('hb').innerHTML = '<button onclick="dash()">Refresh</button> <button onclick="out()">Sign out</button>';
   app.innerHTML = '<p class="mut">Loading…</p>';
-  const [st, ac, rp, hp] = await Promise.all([sb.rpc('admin_glow_stats'), sb.rpc('admin_glow_activity'), sb.rpc('admin_glow_reports'), sb.rpc('admin_glow_hub_reported')]);
+  const [st, ac, rp, hp, vs, rv, pp] = await Promise.all([sb.rpc('admin_glow_stats'), sb.rpc('admin_glow_activity'), sb.rpc('admin_glow_reports'), sb.rpc('admin_glow_hub_reported'), sb.rpc('admin_visitors'), sb.rpc('admin_recent_visits'), sb.rpc('admin_people')]);
   if (st.error) {
     const na = /not allowed/i.test(st.error.message); let setup = '';
     if (na) { const {data: f} = await sb.auth.mfa.listFactors(); if (!(f && f.totp || []).some(x => x.status === 'verified')) setup = '<p class="mut"><b>This account has no 2-step code yet.</b> Set one up, then come back.</p><button onclick="setup2()">Set up 2-step code</button>'; }
@@ -73,9 +73,15 @@ async function dash(){
   const reps = (rp.data || []).map(r => `<div class="li"><div><span class="k">${esc(r.kind)}</span><b>${esc(r.title)}</b><small>${esc(r.reports)} report${r.reports > 1 ? 's' : ''}: ${esc(r.reasons)} · ${ago(r.last_at)}${r.hidden ? ' · <b>hidden</b>' : ''}</small></div><button class="s ${r.hidden ? 'o' : ''}" onclick="act('${r.kind}','${esc(r.target_id)}',${r.hidden})">${r.kind === 'studio' ? (r.hidden ? 'Restore' : 'Hide') : (r.hidden ? 'Restore' : 'Hide')}</button></div>`).join('');
   const hubs = (hp.data || []).map(r => `<div class="li"><div><span class="k">hub ${esc(r.kind)}</span><b>${esc(r.title)}</b><small>by ${esc(r.poster)} · ${esc(r.reports)} report${r.reports === 1 ? '' : 's'} · ${ago(r.created_at)}${r.hidden ? ' · <b>hidden</b>' : ''}</small></div><button class="s ${r.hidden ? 'o' : ''}" onclick="act('hub','${esc(r.id)}',${r.hidden})">${r.hidden ? 'Restore' : 'Hide'}</button></div>`).join('');
   const feed = (ac.data || []).map(r => `<div class="li"><div><span class="k">${esc(r.kind)}</span>${esc(r.detail)}</div><small>${ago(r.ts)}</small></div>`).join('');
-  app.innerHTML = `<h2>Needs attention</h2><div class="card">${reps || hubs ? reps + hubs : '<p class="mut" style="margin:0">Nothing reported. All clear.</p>'}</div>
+  const v = vs.data || null, vt = (n, l) => `<div class="t"><b>${esc(n)}</b><span>${esc(l)}</span></div>`, dur = x => !x ? '-' : x < 60 ? x + ' s' : Math.round(x / 6) / 10 + ' min';
+  const visitors = !v ? `<div class="card"><p class="mut" style="margin:0">Visit tracking is not switched on yet. Run analytics_v17.sql and upload track.js.</p></div>` : `<div class="grid">${vt(v.v24, 'Visitors (24 h)')}${vt(v.v7, 'Visitors (7 days)')}${vt(v.opens24, 'Opens (24 h)')}${vt(v.signed24, 'Signed in')}${vt(Math.max(0, v.v24 - v.signed24), 'Not signed in')}${vt(v.pwa24, 'Installed app')}${vt(v.glow24, 'Glowlane')}${vt(v.hub24, 'Hub')}${vt(dur(v.avg_secs), 'Time per screen')}</div>
+    <div class="card"><b>Most opened screens (7 days)</b>${(v.top || []).map(t => `<div class="li"><div><span class="k">${esc(t.app)}</span>${esc(t.screen)}</div><small>${esc(t.views)} views · ${esc(dur(t.avg_secs))}</small></div>`).join('') || '<p class="mut">Nothing yet.</p>'}</div>
+    <div class="card"><b>Visitors per day</b>${(v.daily || []).map(d => `<div class="li"><div>${esc(d.day)}</div><small><b>${esc(d.visitors)}</b></small></div>`).join('') || '<p class="mut">Nothing yet.</p>'}</div>`;
+  const live = (rv.data || []).map(r => `<div class="li"><div><span class="k">${esc(r.app)}</span><b>${esc(r.who)}</b><small>${esc(r.kind === 'open' ? 'opened the app on' : 'went to')} ${esc(r.screen)}${r.pwa ? ' · installed app' : ''}</small></div><small>${ago(r.ts)}</small></div>`).join('');
+  const people = (pp.data || []).map(r => `<div class="li"><div><b>${esc(r.email || '(no email)')}</b><small>joined ${ago(r.joined)} · last seen ${r.last_seen ? ago(r.last_seen) : 'never'}</small><small>${esc(r.screens_7d)} screens this week · ${esc(r.bookings)} bookings · ${esc(r.looks)} looks · ${esc(r.saves)} saves · ${esc(r.chamas)} chamas · ${esc(r.hub_posts)} hub posts</small></div></div>`).join('');
+  app.innerHTML = `<h2>Visitors</h2>${visitors}<h2>Who came in</h2><div class="card">${live || '<p class="mut" style="margin:0">No visits recorded yet.</p>'}</div><h2>Needs attention</h2><div class="card">${reps || hubs ? reps + hubs : '<p class="mut" style="margin:0">Nothing reported. All clear.</p>'}</div>
   <h2>Glowlane</h2><div class="grid">${TILES.map(tile).join('')}</div><h2>Hub</h2><div class="grid">${HUB.map(tile).join('')}</div>
-  <h2>Latest activity</h2><div class="card">${feed || '<p class="mut" style="margin:0">No activity yet.</p>'}</div>`;
+  <h2>Latest activity</h2><div class="card">${feed || '<p class="mut" style="margin:0">No activity yet.</p>'}</div><h2>People</h2><div class="card">${people || '<p class="mut" style="margin:0">No people yet.</p>'}</div>`;
 }
 async function act(kind, id, hidden){
   const next = !hidden;
